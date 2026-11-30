@@ -105,21 +105,11 @@
   }
 
   /* hero entrance: pure CSS so it runs before hydration (better LCP) */
-  .rise {
-    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; /* not `both`: a filling animation would disable the nav's backdrop blur */
-    animation-delay: calc(var(--i, 0) * 80ms);
-  }
 }
 
 @keyframes beam-spin {
   to {
     --beam-angle: 360deg;
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(40%);
   }
 }
 @keyframes float {

@@ -50,10 +50,28 @@ export const experience: {
         load: part,
         industry: "Fintech",
         text: {
-          en: "Web & mobile app with AI invoice processing and OCR.",
-          pl: "Aplikacja web i mobile z przetwarzaniem faktur przez AI i OCR.",
+          en:
+            "Web and mobile app that turns invoices from email and uploads into bookkeeping-ready data. " +
+            "I built AI-powered OCR extraction, receipt-to-card-transaction matching and fault-tolerant background sync " +
+            "on Temporal, so no document gets silently lost.",
+          pl:
+            "Aplikacja web i mobile, która zamienia faktury z e-maili i przesłanych plików w dane gotowe do księgowania. " +
+            "Zbudowałem ekstrakcję danych przez AI i OCR, dopasowywanie paragonów do transakcji kartowych " +
+            "oraz odporną na awarie synchronizację w tle na Temporal, żeby żaden dokument nie zginął po cichu.",
         },
-        tech: ["React", "React Native", "TypeScript", "Python", "Temporal", "Drizzle ORM", "PostgreSQL", "Tamagui", "REST APIs"],
+        tech: [
+          "Next.js",
+          "React",
+          "React Native",
+          "TypeScript",
+          "Python",
+          "PostgreSQL",
+          "Temporal",
+          "tRPC",
+          "Drizzle ORM",
+          "Tailwind CSS",
+          "Google Cloud",
+        ],
       },
       {
         name: "Gelbe Liste",

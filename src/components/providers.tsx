@@ -14,24 +14,24 @@ export function Providers({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
 
   // shortcut: language is a client-side toggle (no /pl route), so search engines index EN only; move to next-intl routing if PL SEO matters.
+  // The inline script in layout.tsx already picked the language (saved choice, else the browser's) and set <html lang>.
   useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("lang");
-    } catch {}
-    const initial = saved === "pl" || saved === "en" ? saved : navigator.language.startsWith("pl") ? "pl" : "en";
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- must read localStorage after hydration
-    setLangState(initial);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server renders English; switch after hydration
+    setLangState(document.documentElement.lang === "pl" ? "pl" : "en");
   }, []);
 
+  // Copy now matches <html lang>: show the page the inline script held back (.lang-pending), which starts the entrance animations.
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (document.documentElement.lang === lang) document.documentElement.classList.remove("lang-pending");
   }, [lang]);
 
   // only an explicit pick is saved; until then the browser language decides (see the effect above)
   const setLang = (l: Lang) => {
     // flushSync: the transition snapshots the DOM right after this callback, so React must render now
-    viewTransition(() => flushSync(() => setLangState(l)));
+    viewTransition(() => {
+      document.documentElement.lang = l;
+      flushSync(() => setLangState(l));
+    });
     try {
       localStorage.setItem("lang", l);
     } catch {}

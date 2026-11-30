@@ -1,9 +1,9 @@
 "use client";
 
-import { Monitor, Server, Smartphone } from "lucide-react";
 import { GlowCard, Reveal, SectionHeading } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { ui } from "@/lib/content";
+import { Monitor, Server, Smartphone } from "lucide-react";
 import { Browser } from "./browser";
 import { CardHead } from "./card-head";
 import { Flow } from "./flow";
@@ -32,7 +32,6 @@ export function Bento() {
           <GlowCard className="flex h-full flex-col gap-6 p-6">
             <CardHead icon={Smartphone} title={t(b.mobileTitle)} text={t(b.mobileText)} />
             <Phone />
-            <p className="text-center font-mono text-[11px] text-muted-foreground">{t(b.mobileNote)}</p>
           </GlowCard>
         </Reveal>
         <Reveal className="md:col-span-2">

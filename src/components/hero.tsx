@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { profile, ui } from "@/lib/content";
 import { cn, trackPointer } from "@/lib/utils";
 
-// Stagger index for the CSS entrance animation (CSS, not JS, so the hero paints before hydration).
+// Stagger index for the CSS entrance animations (`stagger` utility in globals.css); CSS, not JS, so they run before hydration.
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Hero() {
@@ -20,7 +20,7 @@ export function Hero() {
       onPointerMove={trackPointer}
       className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden px-4 pt-28 pb-16"
     >
-      <div aria-hidden className="absolute inset-0 -z-10">
+      <div aria-hidden className="absolute inset-0 -z-10 animate-bg-in">
         <div className="bg-grid absolute inset-0" />
         <div
           className={cn(
@@ -34,7 +34,10 @@ export function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-5xl">
-        <span className="rise glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted-foreground" style={step(0)}>
+        <span
+          className="animate-enter stagger glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted-foreground"
+          style={step(0)}
+        >
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -43,25 +46,36 @@ export function Hero() {
         </span>
 
         <h1 className="mt-6 text-5xl font-semibold tracking-tighter sm:text-7xl md:text-8xl">
-          {profile.name.split(" ").map((word, i) => (
+          {profile.name.split(" ").map((word) => (
             <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom">
               <span
-                className="rise inline-block bg-linear-to-b from-zinc-950 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent"
-                style={step(i + 1)}
+                className={cn(
+                  "animate-word stagger inline-block origin-bottom-left",
+                  "bg-linear-to-b from-zinc-950 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:to-zinc-400",
+                )}
+                style={step(1)}
               >
                 {word}
               </span>
             </span>
           ))}
           {/* role sits inside the h1 so the main heading carries the searched-for keywords */}
-          <span className="rise text-gradient mt-3 block text-xl font-medium tracking-tight text-balance sm:text-3xl" style={step(3)}>
+          <span
+            className="animate-enter stagger text-gradient mt-3 block text-xl font-medium tracking-tight text-balance sm:text-3xl"
+            style={step(2)}
+          >
             {ui.hero.role} | {ui.hero.focus}
           </span>
         </h1>
-        {/* no entrance animation: this paragraph is the LCP element, a delayed fade-in pushed LCP back ~0.7 s on mobile */}
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{t(ui.hero.summary)}</p>
+        {/* enter-soft fades from 0.01, not 0: this is the LCP element and a fade-in from 0 pushed LCP back ~0.7 s on mobile */}
+        <p
+          className="animate-enter-soft stagger mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
+          style={step(3)}
+        >
+          {t(ui.hero.summary)}
+        </p>
 
-        <div className="rise mt-10 flex flex-wrap gap-4" style={step(5)}>
+        <div className="animate-enter stagger mt-10 flex flex-wrap gap-4" style={step(4)}>
           <Magnetic>
             <a
               href="#work"

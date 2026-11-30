@@ -1,10 +1,10 @@
-import { Database, Server, Smartphone, Zap } from "lucide-react";
+import { Database, Globe, Server, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Architecture card: client → API → cache → DB with animated beams between nodes. */
 
 const nodes = [
-  { icon: Smartphone, label: "Client", tech: "React Native" },
+  { icon: Globe, label: "Client", tech: "React · Next.js" },
   { icon: Server, label: "API", tech: "Node · NestJS" },
   { icon: Zap, label: "Cache", tech: "Redis" },
   { icon: Database, label: "DB", tech: "PostgreSQL" },

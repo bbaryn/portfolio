@@ -25,7 +25,7 @@ export function Nav() {
   };
 
   return (
-    <header className="rise fixed inset-x-0 top-0 z-50 px-4 pt-3">
+    <header className="animate-drop fixed inset-x-0 top-0 z-50 px-4 pt-3">
       <nav className="glass mx-auto flex bg-background/75 max-w-5xl items-center justify-between rounded-full py-1.5 pr-1.5 pl-5">
         <a href="#top" className="font-mono text-sm font-semibold tracking-tight">
           BB<span className="text-brand-ink">.</span>

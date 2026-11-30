@@ -25,21 +25,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// saved choice wins, otherwise the OS setting; runs inline in <head> before first paint
-const themeScript = [
-  '(function(){try{var t=localStorage.getItem("theme");',
-  'if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))',
-  'document.documentElement.classList.add("dark")}catch(e){}})()',
+// Runs inline in <head> before first paint, so neither the theme nor the language flips after the page shows.
+// Theme and language: the saved choice wins, otherwise the OS / browser setting.
+// A non-English pick adds .lang-pending (see globals.css) until React renders that language; 3 s failsafe if JS fails.
+const bootScript = [
+  "(function(){var d=document.documentElement,t,l;",
+  'try{t=localStorage.getItem("theme");l=localStorage.getItem("lang")}catch(e){}',
+  'if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");',
+  'if(l!=="pl"&&l!=="en")l=(navigator.language||"").indexOf("pl")===0?"pl":"en";',
+  'd.lang=l;if(l!=="en"){d.classList.add("lang-pending");setTimeout(function(){d.classList.remove("lang-pending")},3000)}',
+  "})()",
 ].join("");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the inline script adds .dark before React hydrates
+    // suppressHydrationWarning: the inline script sets lang and classes on <html> before React hydrates
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: themeScript,
+            __html: bootScript,
           }}
         />
       </head>

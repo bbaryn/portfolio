@@ -70,7 +70,19 @@ export const caseStudies: {
       },
       { en: "Backend workflows in Python and Temporal", pl: "Procesy backendowe w Pythonie i Temporal" },
     ],
-    tech: ["React Native", "React", "Tamagui", "Python", "Temporal", "Drizzle ORM", "PostgreSQL"],
+    tech: [
+      "Next.js",
+      "React",
+      "React Native",
+      "TypeScript",
+      "Python",
+      "PostgreSQL",
+      "Temporal",
+      "tRPC",
+      "Drizzle ORM",
+      "Tailwind CSS",
+      "Google Cloud",
+    ],
   },
   {
     title: "SEO & AI Content Platform",
@@ -110,7 +122,7 @@ export const caseStudies: {
     },
     metrics: [
       { value: "−25%", label: { en: "production bugs", pl: "bugów z produkcji" } },
-      { value: "Front + back", label: { en: "Electron/React and Node.js/NestJS", pl: "Electron/React i Node.js/NestJS" } },
+      { value: "Front + back", label: { en: "Electron/React", pl: "Electron/React" } },
     ],
     responsibilities: [
       {

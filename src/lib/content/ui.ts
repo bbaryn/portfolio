@@ -47,7 +47,6 @@ export const ui = {
       en: "React Native, Tamagui & Ionic — one TypeScript codebase for iOS, Android and the web.",
       pl: "React Native, Tamagui i Ionic — jeden kod TypeScript dla iOS, Androida i weba.",
     },
-    mobileNote: { en: "Concept preview · AI invoice app", pl: "Podgląd poglądowy · aplikacja do faktur z AI" },
     archTitle: { en: "End-to-end architecture", pl: "Architektura end-to-end" },
     archText: {
       en: "From the app in your pocket to the query plan in the database.",

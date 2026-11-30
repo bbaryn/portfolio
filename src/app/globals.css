@@ -54,6 +54,60 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Entrance animations as Tailwind theme values: each --animate-* becomes an animate-* utility.
+   Only opacity, transform and filter, which the GPU composites, so they stay smooth while JS hydrates.
+   `backwards` fill (not `both`): a filling animation leaves a transform on the nav and breaks its backdrop blur. */
+@theme {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-enter: enter 1.4s var(--ease-expo) backwards;
+  --animate-enter-soft: enter-soft 1.4s var(--ease-expo) backwards;
+  --animate-word: word 1.5s var(--ease-expo) backwards;
+  --animate-drop: drop 1.2s var(--ease-expo) backwards;
+  --animate-bg-in: bg-in 1.8s ease-out backwards;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      filter: blur(10px);
+    }
+  }
+  /* like enter, but opacity starts at 0.01 instead of 0: Chrome ignores fully transparent elements as LCP candidates,
+     and the hero paragraph is the LCP element, so it must count as painted from the first frame */
+  @keyframes enter-soft {
+    from {
+      opacity: 0.01;
+      transform: translateY(24px);
+      filter: blur(8px);
+    }
+  }
+  /* a word rises out of its overflow-hidden line, tilting into place */
+  @keyframes word {
+    from {
+      opacity: 0;
+      transform: translateY(110%) rotate(5deg);
+      filter: blur(8px);
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.98);
+    }
+  }
+  @keyframes bg-in {
+    from {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* stagger: animation delay = --i × 220 ms; set --i per element (hero.tsx `step(n)`) */
+@utility stagger {
+  animation-delay: calc(var(--i, 0) * 220ms);
+}
+
 :root {
   /* Accent colours, as RGB triplets so alpha works anywhere: rgb(var(--brand) / 0.5).
      Change these lines (plus --muted-foreground below) to recolour the whole site.
@@ -135,6 +189,15 @@
   }
   html.dark {
     color-scheme: dark;
+  }
+  /* Polish visitors: the server HTML is English. The inline script in layout.tsx adds .lang-pending, which hides the page
+     and holds its entrance animations until React swaps in the Polish copy (providers.tsx), so they play once, in Polish,
+     instead of switching language halfway through. */
+  html.lang-pending :is(header, main) {
+    visibility: hidden;
+  }
+  html.lang-pending :is(header, main) * {
+    animation-play-state: paused;
   }
   /* theme switch: the new theme grows as a circle from the toggle (theme-toggle.tsx) instead of the default cross-fade */
   html.theme-vt::view-transition-old(root),
