@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Card, Magnetic, SectionRule } from "@/components/fx";
 import { LangSwitch } from "@/components/lang-switch";
 import { useLang } from "@/components/providers";
+import { Social } from "@/components/social";
 import { buttonVariants } from "@/components/ui/button";
 import { profile, ui } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -57,9 +58,7 @@ export function Contact() {
         <a href={`mailto:${profile.email}`} className={footerLink}>
           {profile.email}
         </a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
-          LinkedIn<span className="sr-only"> {t(ui.newTab)}</span>
-        </a>
+        <Social className="-my-2 -ml-3 sm:ml-0 [&_svg]:size-4" />
         <LangSwitch className="w-fit sm:ml-auto" />
       </footer>
     </section>

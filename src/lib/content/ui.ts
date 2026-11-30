@@ -3,6 +3,7 @@ export const profile = {
   name: "Bartłomiej Baryń",
   email: "bartlomiej.baryn@gmail.com",
   linkedin: "https://www.linkedin.com/in/baryn-6337b7105",
+  github: "https://github.com/bbaryn",
 };
 
 export const ui = {

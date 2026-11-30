@@ -4,6 +4,7 @@ import { ArrowDown, Mail } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Magnetic } from "@/components/fx";
 import { useLang } from "@/components/providers";
+import { Social } from "@/components/social";
 import { buttonVariants } from "@/components/ui/button";
 import { profile, ui } from "@/lib/content";
 import { cn, trackPointer } from "@/lib/utils";
@@ -85,6 +86,8 @@ export function Hero() {
             </a>
           </Magnetic>
         </div>
+
+        <Social className="animate-enter stagger mt-8 -ml-2.5" style={step(5)} />
       </div>
     </section>
   );
