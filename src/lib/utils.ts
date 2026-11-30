@@ -8,3 +8,12 @@ export function trackPointer(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
 }
+
+/** Runs a DOM update inside a View Transition (cross-fade by default); instant where unsupported or with reduced motion. */
+export function viewTransition(update: () => void) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    update();
+    return null;
+  }
+  return document.startViewTransition(update);
+}

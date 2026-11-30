@@ -41,7 +41,7 @@ export function Hero() {
           {profile.name.split(" ").map((word, i) => (
             <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom">
               <span
-                className="rise inline-block bg-linear-to-b from-zinc-950 to-zinc-600 bg-clip-text text-transparent"
+                className="rise inline-block bg-linear-to-b from-zinc-950 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent"
                 style={step(i + 1)}
               >
                 {word}
@@ -49,8 +49,8 @@ export function Hero() {
             </span>
           ))}
           {/* role sits inside the h1 so the main heading carries the searched-for keywords */}
-          <span className="rise text-gradient mt-3 block text-xl font-medium tracking-tight sm:text-3xl" style={step(3)}>
-            {ui.hero.role}
+          <span className="rise text-gradient mt-3 block text-xl font-medium tracking-tight text-balance sm:text-3xl" style={step(3)}>
+            {ui.hero.role} | {ui.hero.focus}
           </span>
         </h1>
         {/* no entrance animation: this paragraph is the LCP element, a delayed fade-in pushed LCP back ~0.7 s on mobile */}
@@ -62,7 +62,7 @@ export function Hero() {
               href="#work"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "group h-11 rounded-full bg-zinc-950 px-6 text-white shadow-[0_10px_40px_-10px_rgb(var(--brand)/0.6)] hover:bg-zinc-800 hover:shadow-[0_14px_50px_-8px_rgb(var(--brand)/0.7)]",
+                "group h-11 rounded-full bg-foreground px-6 text-background shadow-[0_10px_40px_-10px_rgb(var(--brand)/0.6)] hover:bg-foreground/85 hover:shadow-[0_14px_50px_-8px_rgb(var(--brand)/0.7)]",
               )}
             >
               {t(ui.hero.ctaWork)}

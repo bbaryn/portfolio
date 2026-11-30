@@ -1,8 +1,7 @@
 "use client";
 
-import { GlowCard, Reveal, SectionHeading } from "@/components/fx";
+import { ExtLink, GlowCard, Reveal, SectionHeading, TechTags } from "@/components/fx";
 import { useLang } from "@/components/providers";
-import { Badge } from "@/components/ui/badge";
 import { caseStudies, ui } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +10,7 @@ export function Work() {
 
   return (
     <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
-      <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} />
-      <p className="-mt-6 mb-10 text-sm text-muted-foreground">{t(ui.work.note)}</p>
+      <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
       <div className="grid gap-4 md:grid-cols-2">
         {caseStudies.map((c, i) => {
           const featured = i === 0;
@@ -23,7 +21,9 @@ export function Work() {
                   <p className="text-sm text-brand-ink">{t(c.client)}</p>
                   <p className="font-mono text-xs text-muted-foreground">{t(c.period)}</p>
                 </div>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{c.title}</h3>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+                  {c.url ? <ExtLink href={c.url}>{c.title}</ExtLink> : c.title}
+                </h3>
 
                 {c.metrics.length > 0 && (
                   <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
@@ -52,18 +52,7 @@ export function Work() {
                   </ul>
                 </div>
 
-                <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
-                  {c.tech.map((x) => (
-                    <li key={x}>
-                      <Badge
-                        variant="outline"
-                        className="border-zinc-200 bg-white/70 font-mono text-[11px] font-normal text-muted-foreground"
-                      >
-                        {x}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
+                <TechTags tech={c.tech} className="mt-auto pt-6" />
               </GlowCard>
             </Reveal>
           );

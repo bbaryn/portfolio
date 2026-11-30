@@ -29,7 +29,9 @@ export function StackMatrix() {
             onClick={() => setActive(f.id)}
             className={cn(
               "rounded-full px-2.5",
-              active === f.id ? "bg-foreground text-background hover:bg-foreground/90 hover:text-background" : "text-muted-foreground",
+              active === f.id
+                ? "bg-foreground text-background hover:bg-brand-ink hover:text-background hover:shadow-[0_0_16px_-4px_rgb(var(--brand)/0.7)]"
+                : "text-muted-foreground",
             )}
           >
             {f.label}
@@ -46,7 +48,7 @@ export function StackMatrix() {
                 <Badge
                   variant="outline"
                   className={cn(
-                    "h-7 rounded-lg border-zinc-200 bg-white px-2.5 text-[13px] font-normal transition-all duration-300 hover:border-brand/60 hover:shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
+                    "h-7 cursor-default rounded-lg border-border bg-card px-2.5 text-[13px] font-normal transition-all duration-300 hover:border-brand/60 hover:shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
                     on && "border-brand/60 bg-brand/10 text-brand-ink shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
                     dim && "opacity-25",
                   )}

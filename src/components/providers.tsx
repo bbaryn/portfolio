@@ -3,7 +3,9 @@
 import { ReactLenis } from "lenis/react";
 import { MotionConfig, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { Lang, T } from "@/lib/content";
+import { viewTransition } from "@/lib/utils";
 
 const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });
 
@@ -26,8 +28,10 @@ export function Providers({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // only an explicit pick is saved; until then the browser language decides (see the effect above)
   const setLang = (l: Lang) => {
-    setLangState(l);
+    // flushSync: the transition snapshots the DOM right after this callback, so React must render now
+    viewTransition(() => flushSync(() => setLangState(l)));
     try {
       localStorage.setItem("lang", l);
     } catch {}

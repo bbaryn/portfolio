@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useLang } from "@/components/providers";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ui } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -48,13 +49,17 @@ export function Nav() {
                 onClick={() => setLang(l)}
                 className={cn(
                   "rounded-full px-2.5 font-mono uppercase",
-                  lang === l ? "bg-foreground text-background hover:bg-foreground/90 hover:text-background" : "text-muted-foreground",
+                  lang === l
+                    ? "bg-foreground text-background hover:bg-brand-ink hover:text-background hover:shadow-[0_0_16px_-4px_rgb(var(--brand)/0.7)]"
+                    : "text-muted-foreground",
                 )}
               >
                 {l}
               </Button>
             ))}
           </div>
+
+          <ThemeToggle />
 
           {/* modal={false}: a modal menu locks page scroll, which would fight the smooth scroll to the picked section */}
           <DropdownMenu modal={false}>

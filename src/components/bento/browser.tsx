@@ -12,28 +12,28 @@ const kpis = [
 
 export function Browser() {
   return (
-    <div className="flex-1 overflow-hidden rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-[0_24px_60px_-28px_rgb(var(--brand)/0.45)]">
-      <div className="flex items-center gap-1.5 border-b border-zinc-200 bg-zinc-50 px-3 py-2">
+    <div className="flex-1 overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-[0_24px_60px_-28px_rgb(var(--brand)/0.45)]">
+      <div className="flex items-center gap-1.5 border-b border-border bg-muted/60 px-3 py-2">
         <span className="size-2.5 rounded-full bg-rose-400" />
         <span className="size-2.5 rounded-full bg-amber-300" />
         <span className="size-2.5 rounded-full bg-emerald-400" />
-        <span className="mx-auto w-1/2 truncate rounded-md bg-zinc-100 px-3 py-0.5 text-center font-mono text-[10px] text-zinc-500">
+        <span className="mx-auto w-1/2 truncate rounded-md bg-muted px-3 py-0.5 text-center font-mono text-[10px] text-muted-foreground">
           app.example.com/analytics
         </span>
       </div>
       <div className="flex">
-        <div aria-hidden className="hidden w-28 shrink-0 flex-col gap-3 border-r border-zinc-100 p-3 sm:flex">
+        <div aria-hidden className="hidden w-28 shrink-0 flex-col gap-3 border-r border-border/60 p-3 sm:flex">
           {[70, 85, 55, 75, 60].map((w, k) => (
-            <span key={k} className={cn("h-2 rounded-full", k === 0 ? "bg-brand" : "bg-zinc-200")} style={{ width: `${w}%` }} />
+            <span key={k} className={cn("h-2 rounded-full", k === 0 ? "bg-brand" : "bg-border")} style={{ width: `${w}%` }} />
           ))}
         </div>
         <div className="min-w-0 flex-1 space-y-3 p-3">
           <div className="grid grid-cols-3 gap-2">
             {kpis.map(([k, v, d]) => (
-              <div key={k} className="rounded-lg border border-zinc-100 bg-zinc-50 p-2">
-                <p className="truncate text-[10px] text-zinc-500">{k}</p>
+              <div key={k} className="rounded-lg border border-border/60 bg-muted/60 p-2">
+                <p className="truncate text-[10px] text-muted-foreground">{k}</p>
                 <p className="font-mono text-sm font-semibold">
-                  {v} <span className="text-[10px] font-normal text-emerald-600">{d}</span>
+                  {v} <span className="text-[10px] font-normal text-emerald-600 dark:text-emerald-400">{d}</span>
                 </p>
               </div>
             ))}

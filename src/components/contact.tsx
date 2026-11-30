@@ -26,7 +26,10 @@ export function Contact() {
             <Magnetic>
               <a
                 href={`mailto:${profile.email}`}
-                className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-zinc-950 px-5 text-white hover:bg-zinc-800")}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-11 rounded-full bg-foreground px-5 text-background hover:bg-foreground/85",
+                )}
               >
                 <Mail />
                 {profile.email}

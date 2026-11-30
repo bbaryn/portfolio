@@ -1,6 +1,6 @@
 # Portfolio — Bartłomiej Baryń
 
-Personal portfolio of a Senior Full-Stack & Mobile Engineer: a single-page site with a hero, bento overview (web, mobile, architecture, tech stack, status), case studies and experience timeline, in English and Polish.
+Personal portfolio of a Senior Software Engineer (web, mobile & desktop): a single-page site with a hero, bento overview (web, mobile, architecture, tech stack, status), case studies and experience timeline, in English and Polish.
 
 ## Stack
 

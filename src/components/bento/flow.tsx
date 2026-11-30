@@ -16,7 +16,7 @@ export function Flow() {
         {nodes.map(({ icon: Icon, label, tech }, k) => (
           <div key={label} className="contents">
             {k > 0 && (
-              <div aria-hidden className="relative mt-6 h-px flex-1 overflow-hidden bg-zinc-200">
+              <div aria-hidden className="relative mt-6 h-px flex-1 overflow-hidden bg-border">
                 <span
                   className="absolute inset-y-0 w-1/2 animate-[beam_2.4s_linear_infinite] bg-linear-to-r from-transparent via-brand to-transparent"
                   style={{ animationDelay: `${k * 0.4}s` }}
@@ -24,7 +24,7 @@ export function Flow() {
               </div>
             )}
             <div className="flex w-16 flex-col items-center gap-2 text-center sm:w-24">
-              <div className="grid size-12 place-items-center rounded-xl border border-zinc-200 bg-white shadow-[0_8px_24px_-10px_rgb(var(--brand)/0.55)]">
+              <div className="grid size-12 place-items-center rounded-xl border border-border bg-card shadow-[0_8px_24px_-10px_rgb(var(--brand)/0.55)]">
                 <Icon className="size-5 text-brand-ink" aria-hidden />
               </div>
               <span className="text-xs font-medium">{label}</span>
@@ -33,8 +33,8 @@ export function Flow() {
           </div>
         ))}
       </div>
-      <p className="truncate rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-        GET /api/invoices <span className="text-emerald-600">200</span> · cache hit · 12 ms
+      <p className="truncate rounded-lg border border-border bg-muted/60 px-3 py-2 font-mono text-[11px] text-muted-foreground">
+        GET /api/invoices <span className="text-emerald-600 dark:text-emerald-400">200</span> · cache hit · 12 ms
       </p>
     </div>
   );

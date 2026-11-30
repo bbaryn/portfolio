@@ -4,7 +4,7 @@ test("home page renders the profile with one h1", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Bartłomiej Baryń/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Senior Full-Stack & Mobile Engineer");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Senior Software Engineer | Web, Mobile & Desktop");
   await expect(page.locator("#work")).toBeAttached();
 });
 
@@ -16,6 +16,21 @@ test("language choice survives a reload", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "pl");
   await expect(page.getByRole("link", { name: "Projekty", exact: true })).toBeVisible();
+});
+
+test("theme follows the OS, and a manual choice wins and survives a reload", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const html = page.locator("html");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  await expect(html).toHaveClass(/\bdark\b/);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+  await toggle.click();
+  await expect(html).not.toHaveClass(/\bdark\b/);
+  await page.reload();
+  await expect(html).not.toHaveClass(/\bdark\b/);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
 });
 
 test("robots.txt and sitemap.xml are served", async ({ request }) => {
