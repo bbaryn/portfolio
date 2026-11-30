@@ -1,7 +1,7 @@
 // The architecture diagram in Overview: the request path I usually own, end to end. Notes come from real projects.
 export const architecture = {
   title: { en: "Typical architecture", pl: "Typowa architektura" },
-  hint: { en: "Hover or tab through the steps", pl: "Najedź lub przejdź tabulatorem po krokach" },
+  hint: { en: "Hover or click a step", pl: "Najedź lub kliknij krok" },
   nodes: [
     {
       name: { en: "Client", pl: "Klient" },
@@ -13,7 +13,7 @@ export const architecture = {
     },
     {
       name: "API",
-      tech: "Node.js · NestJS · tRPC",
+      tech: "Node.js · NestJS · tRPC · REST API · GraphQL",
       note: {
         en: "Typed contracts from client to server: a schema change breaks the build, not production.",
         pl: "Typowane kontrakty od klienta po serwer: zmiana schematu psuje build, a nie produkcję.",
@@ -29,11 +29,20 @@ export const architecture = {
     },
     {
       name: { en: "Database", pl: "Baza danych" },
-      tech: "PostgreSQL · Drizzle",
+      tech: "PostgreSQL · MongoDB · ORM",
       note: {
         en: "Indexes and query tuning where the load actually is.",
         pl: "Indeksy i optymalizacja zapytań tam, gdzie faktycznie jest obciążenie.",
       },
     },
   ],
+  // the layer under all the steps above
+  cloud: {
+    name: { en: "Cloud", pl: "Chmura" },
+    tech: "AWS · Google Cloud · Docker",
+    note: {
+      en: "Containers and CI/CD pipelines: releases cut from days to under 30 minutes.",
+      pl: "Kontenery i pipeline'y CI/CD: wydania skrócone z dni do niecałych 30 minut.",
+    },
+  },
 };
