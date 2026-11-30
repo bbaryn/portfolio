@@ -1,72 +1,61 @@
 "use client";
 
-import { ExtLink, GlowCard, Reveal, SectionHeading, TechTags } from "@/components/fx";
+import { Card, ExtLink, label, SectionHeading, TechList } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { caseStudies, ui } from "@/lib/content";
-import { cn } from "@/lib/utils";
 
 export function Work() {
   const { t } = useLang();
 
   return (
-    <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
+    <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
       <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
-      <div className="grid gap-4 md:grid-cols-2">
-        {caseStudies.map((c, i) => {
-          const featured = i === 0;
-          return (
-            <Reveal key={c.title} className={cn(featured && "md:col-span-2")}>
-              <GlowCard beam={featured} className="flex h-full flex-col p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <p className="text-sm text-brand-ink">{t(c.client)}</p>
-                  <p className="font-mono text-xs text-muted-foreground">{t(c.period)}</p>
-                </div>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
-                  {c.url ? <ExtLink href={c.url}>{c.title}</ExtLink> : c.title}
-                </h3>
+      <div className="space-y-8">
+        {caseStudies.map((c, i) => (
+          // left: who, when, what and the numbers; right: problem, solution, responsibilities
+          <Card key={c.title} beam={i === 0} className="grid gap-8 p-7 sm:p-10 md:grid-cols-[2fr_3fr] md:gap-14">
+            <div>
+              <p className="text-sm text-brand-ink">{t(c.client)}</p>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">{t(c.period)}</p>
+              <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
+                {c.url ? <ExtLink href={c.url}>{c.title}</ExtLink> : c.title}
+              </h3>
+              {c.metrics.length > 0 && (
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+                  {c.metrics.map((m) => (
+                    <div key={m.value} className="flex flex-col-reverse">
+                      <dt className="mt-1 text-xs text-muted-foreground">{t(m.label)}</dt>
+                      <dd className="font-mono text-4xl font-semibold tracking-tight text-brand-ink">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
 
-                {c.metrics.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                    {c.metrics.map((m) => (
-                      <div key={m.value}>
-                        <p className="text-gradient font-mono text-3xl font-semibold tracking-tight sm:text-4xl">{m.value}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{t(m.label)}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className={cn("mt-6 grid gap-5", featured && "md:grid-cols-2")}>
-                  <Block label={t(ui.work.problem)} text={t(c.problem)} />
-                  <Block label={t(ui.work.solution)} text={t(c.solution)} />
-                </div>
-
-                <div className="mt-5">
-                  <p className="mb-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
-                    {t(ui.work.responsibilities)}
-                  </p>
-                  <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed text-foreground/85 marker:text-brand">
-                    {c.responsibilities.map((r) => (
-                      <li key={t(r)}>{t(r)}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <TechTags tech={c.tech} className="mt-auto pt-6" />
-              </GlowCard>
-            </Reveal>
-          );
-        })}
+            <div className="space-y-6 text-sm leading-relaxed text-pretty">
+              <Block title={t(ui.work.problem)}>{t(c.problem)}</Block>
+              <Block title={t(ui.work.solution)}>{t(c.solution)}</Block>
+              <Block title={t(ui.work.responsibilities)}>
+                <ul className="list-disc space-y-1 pl-4 marker:text-muted-foreground">
+                  {c.responsibilities.map((r) => (
+                    <li key={t(r)}>{t(r)}</li>
+                  ))}
+                </ul>
+              </Block>
+              <TechList tech={c.tech} className="pt-1" />
+            </div>
+          </Card>
+        ))}
       </div>
     </section>
   );
 }
 
-function Block({ label, text }: { label: string; text: string }) {
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">{label}</p>
-      <p className="text-sm leading-relaxed text-pretty text-foreground/85">{text}</p>
+      <h4 className={label}>{title}</h4>
+      <div className="mt-1.5 text-foreground/85">{children}</div>
     </div>
   );
 }

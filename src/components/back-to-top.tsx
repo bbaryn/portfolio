@@ -28,14 +28,14 @@ export function BackToTop() {
       data-show={show}
       className={cn(
         "glass group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 grid size-12 place-items-center",
-        "rounded-full bg-background/85 text-foreground shadow-[0_10px_30px_-10px_rgb(var(--brand)/0.6)] sm:hidden",
+        "rounded-full bg-background/85 text-foreground shadow-md sm:hidden",
         // hidden = invisible too, so it can't be focused or tapped; visibility is in the transition so it stays visible while fading out
-        "invisible translate-y-4 scale-80 opacity-0 transition-[opacity,translate,scale,visibility] duration-400 ease-spring",
-        "data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:scale-100 data-[show=true]:opacity-100",
+        "invisible translate-y-2 opacity-0 transition-[opacity,translate,visibility] duration-200 ease-out",
+        "data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100",
         "active:scale-90",
       )}
     >
-      <ArrowUp className="size-5 text-brand-ink transition-transform duration-300 group-hover:-translate-y-0.5" />
+      <ArrowUp className="size-5 text-brand-ink transition-transform duration-150 group-hover:-translate-y-0.5" />
     </a>
   );
 }

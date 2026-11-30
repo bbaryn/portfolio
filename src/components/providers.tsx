@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeProvider } from "next-themes";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import type { Lang, T } from "@/lib/content";
@@ -17,7 +18,7 @@ export function Providers({ children }: { children: ReactNode }) {
     setLangState(document.documentElement.lang === "pl" ? "pl" : "en");
   }, []);
 
-  // Copy now matches <html lang>: show the page the inline script held back (.lang-pending), which starts the entrance animations.
+  // Copy now matches <html lang>: show the page the inline script held back (.lang-pending).
   useEffect(() => {
     if (document.documentElement.lang === lang) document.documentElement.classList.remove("lang-pending");
   }, [lang]);
@@ -34,7 +35,13 @@ export function Providers({ children }: { children: ReactNode }) {
     } catch {}
   };
 
-  return <LangCtx value={{ lang, setLang }}>{children}</LangCtx>;
+  return (
+    // next-themes: .dark class on <html>, saved in localStorage("theme"), follows the OS until the visitor picks one;
+    // its own inline script applies the theme before first paint
+    <ThemeProvider attribute="class">
+      <LangCtx value={{ lang, setLang }}>{children}</LangCtx>
+    </ThemeProvider>
+  );
 }
 
 export function useLang() {

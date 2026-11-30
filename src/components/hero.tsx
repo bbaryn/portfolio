@@ -15,58 +15,44 @@ export function Hero() {
   const { t } = useLang();
 
   return (
-    <section
-      id="top"
-      onPointerMove={trackPointer}
-      className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden px-4 pt-28 pb-16"
-    >
-      <div aria-hidden className="absolute inset-0 -z-10 animate-bg-in">
+    <section id="top" onPointerMove={trackPointer} className="relative isolate flex min-h-svh flex-col justify-center overflow-x-clip">
+      {/* backdrop: dotted grid, one soft brand glow and a light that follows the cursor; fades in once */}
+      <div aria-hidden className="absolute inset-0 -z-10 animate-bg-in overflow-hidden">
         <div className="bg-grid absolute inset-0" />
-        <div
-          className={cn(
-            "absolute -top-48 left-1/2 h-[480px] w-[min(760px,120vw)] -translate-x-1/2 animate-[glow_8s_ease-in-out_infinite]",
-            "rounded-full bg-brand/30 blur-[120px]",
-          )}
-        />
-        <div className="absolute top-24 -left-24 size-80 animate-[float_14s_ease-in-out_infinite] rounded-full bg-brand-2/30 blur-[100px]" />
-        <div className="absolute top-48 -right-24 size-80 animate-[float_18s_ease-in-out_infinite_reverse] rounded-full bg-brand/25 blur-[100px]" />
+        <div className="absolute -top-40 left-[10%] h-[420px] w-[min(720px,110vw)] rounded-full bg-brand/20 blur-[110px]" />
         <div className="hero-spot absolute inset-0" />
       </div>
 
-      <div className="mx-auto w-full max-w-5xl">
-        <span
-          className="animate-enter stagger glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted-foreground"
+      <div className="mx-auto w-full max-w-5xl px-4 pt-32 pb-24">
+        <p
+          className={cn(
+            "animate-enter stagger inline-flex items-center gap-2 rounded-full border border-border bg-background/70",
+            "px-3 py-1 text-xs text-muted-foreground",
+          )}
           style={step(0)}
         >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-          </span>
-          {t(ui.hero.badge)}
-        </span>
+          <span aria-hidden className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgb(16_185_129/0.2)]" />
+          {t(ui.overview.availabilityValue)} · {t(ui.hero.location)}
+        </p>
 
         <h1 className="mt-6 text-5xl font-semibold tracking-tighter sm:text-7xl md:text-8xl">
+          {/* each word rises out of its own overflow-hidden line */}
           {profile.name.split(" ").map((word) => (
             <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom">
-              <span
-                className={cn(
-                  "animate-word stagger inline-block origin-bottom-left",
-                  "bg-linear-to-b from-zinc-950 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:to-zinc-400",
-                )}
-                style={step(1)}
-              >
+              <span className="animate-word stagger inline-block origin-bottom-left" style={step(1)}>
                 {word}
               </span>
             </span>
           ))}
           {/* role sits inside the h1 so the main heading carries the searched-for keywords */}
           <span
-            className="animate-enter stagger text-gradient mt-3 block text-xl font-medium tracking-tight text-balance sm:text-3xl"
+            className="animate-enter stagger mt-4 block text-xl font-medium tracking-tight text-balance text-brand-ink sm:text-2xl"
             style={step(2)}
           >
             {ui.hero.role} | {ui.hero.focus}
           </span>
         </h1>
+
         {/* enter-soft fades from 0.01, not 0: this is the LCP element and a fade-in from 0 pushed LCP back ~0.7 s on mobile */}
         <p
           className="animate-enter-soft stagger mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
@@ -75,22 +61,25 @@ export function Hero() {
           {t(ui.hero.summary)}
         </p>
 
-        <div className="animate-enter stagger mt-10 flex flex-wrap gap-4" style={step(4)}>
+        <div className="animate-enter stagger mt-10 flex flex-wrap gap-3" style={step(4)}>
           <Magnetic>
             <a
               href="#work"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "group h-11 rounded-full bg-foreground px-6 text-background shadow-[0_10px_40px_-10px_rgb(var(--brand)/0.6)]",
-                "hover:bg-foreground/85 hover:shadow-[0_14px_50px_-8px_rgb(var(--brand)/0.7)]",
+                "group h-11 rounded-full bg-foreground px-6 text-background shadow-[0_10px_30px_-12px_rgb(var(--brand)/0.6)]",
+                "transition-colors duration-150 hover:bg-foreground/85",
               )}
             >
               {t(ui.hero.ctaWork)}
-              <ArrowDown className="transition-transform group-hover:translate-y-0.5" />
+              <ArrowDown className="transition-transform duration-150 group-hover:translate-y-0.5" />
             </a>
           </Magnetic>
           <Magnetic>
-            <a href="#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "glass h-11 rounded-full px-6")}>
+            <a
+              href="#contact"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-full bg-background/70 px-6")}
+            >
               <Mail />
               {t(ui.hero.ctaContact)}
             </a>

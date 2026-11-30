@@ -1,6 +1,4 @@
 // Interface copy, contact details and the tech stack.
-import type { T } from "./types";
-
 export const profile = {
   name: "Bartłomiej Baryń",
   email: "bartlomiej.baryn@gmail.com",
@@ -19,51 +17,65 @@ export const ui = {
   backToTop: { en: "Back to top", pl: "Wróć na górę" },
   newTab: { en: "(opens in a new tab)", pl: "(otwiera się w nowej karcie)" },
   hero: {
-    badge: { en: "Based in Gliwice, Poland", pl: "Gliwice, Polska" },
+    location: { en: "Gliwice, Poland", pl: "Gliwice, Polska" },
     role: "Senior Software Engineer",
     focus: "Web, Mobile & Desktop (React, React Native, Node.js)",
     summary: {
       en:
-        "I design, build and maintain web, mobile and desktop products — React and React Native on the front, Node.js and AWS on the back. " +
-        "End-to-end features, direct client collaboration and software that holds up under real load.",
+        "Senior engineer building web, mobile and desktop products end to end. " +
+        "Recently: real-time anti-fraud validation on a high-load travel platform, " +
+        "and an AI accounting app sharing one TypeScript codebase across web and mobile.",
       pl:
-        "Projektuję, buduję i utrzymuję produkty webowe, mobilne i desktopowe — React i React Native na froncie, Node.js i AWS na backendzie. " +
-        "Funkcje end-to-end, bezpośrednia współpraca z klientem i oprogramowanie, które wytrzymuje realne obciążenie.",
+        "Senior engineer budujący produkty webowe, mobilne i desktopowe od interfejsu po bazę danych. " +
+        "Ostatnio: walidacja anti-fraud w czasie rzeczywistym na wysoko obciążonej platformie travel " +
+        "i aplikacja księgowa z AI, która dzieli jeden kod TypeScript między web i mobile.",
     },
     ctaWork: { en: "View projects", pl: "Zobacz projekty" },
     ctaContact: { en: "Get in touch", pl: "Kontakt" },
   },
-  bento: {
+  overview: {
     eyebrow: { en: "Overview", pl: "W skrócie" },
-    title: { en: "Web, mobile and the backend in between.", pl: "Web, mobile i backend pomiędzy." },
-    webTitle: { en: "Web apps", pl: "Aplikacje webowe" },
-    webText: {
-      en: "Dashboards, SaaS and e-commerce in React & Next.js — fast, accessible and built for heavy data.",
-      pl: "Dashboardy, SaaS i e-commerce w React i Next.js — szybkie, dostępne i gotowe na duże ilości danych.",
-    },
-    webNote: { en: "Concept preview · analytics dashboard", pl: "Podgląd poglądowy · dashboard analityczny" },
-    mobileTitle: { en: "Mobile apps", pl: "Aplikacje mobilne" },
-    mobileText: {
-      en: "React Native, Tamagui & Ionic — one TypeScript codebase for iOS, Android and the web.",
-      pl: "React Native, Tamagui i Ionic — jeden kod TypeScript dla iOS, Androida i weba.",
-    },
-    archTitle: { en: "End-to-end architecture", pl: "Architektura end-to-end" },
-    archText: {
-      en: "From the app in your pocket to the query plan in the database.",
-      pl: "Od aplikacji w kieszeni po plan zapytania w bazie danych.",
-    },
-    stackTitle: { en: "Tech stack", pl: "Technologie" },
-    all: { en: "All", pl: "Wszystko" },
-    liveTitle: { en: "System status", pl: "Status systemu" },
-    demo: { en: "demo data", pl: "dane demo" },
-    operational: { en: "All systems operational", pl: "Wszystkie systemy działają" },
-    latency: { en: "API latency", pl: "Opóźnienie API" },
-    uptime: { en: "Uptime · 30 days", pl: "Dostępność · 30 dni" },
-    localTime: { en: "Local time · Gliwice", pl: "Czas lokalny · Gliwice" },
+    title: { en: "I own features from the interface to the database.", pl: "Odpowiadam za funkcje od interfejsu po bazę danych." },
+    areas: [
+      {
+        title: { en: "High-load systems", pl: "Systemy o dużym obciążeniu" },
+        text: {
+          en:
+            "Real-time validation on AWS Lambda and Node.js for a platform processing millions of transactions, " +
+            "with low latency and fault tolerance.",
+          pl:
+            "Walidacja w czasie rzeczywistym na AWS Lambda i Node.js dla platformy z milionami transakcji, " +
+            "z niskimi opóźnieniami i odpornością na awarie.",
+        },
+      },
+      {
+        title: { en: "Web and mobile from one codebase", pl: "Web i mobile z jednego kodu" },
+        text: {
+          en: "React, React Native and a shared TypeScript architecture: 75%+ of the code shared between web and mobile.",
+          pl: "React, React Native i wspólna architektura TypeScript: ponad 75% kodu wspólne dla weba i mobile.",
+        },
+      },
+      {
+        title: { en: "Data and reliability", pl: "Dane i niezawodność" },
+        text: {
+          en: "PostgreSQL tuning, durable background jobs on Temporal, and CI/CD that cut releases from days to under 30 minutes.",
+          pl: "Optymalizacja PostgreSQL, trwałe zadania w tle na Temporal i CI/CD, które skróciło wydania z dni do niecałych 30 minut.",
+        },
+      },
+    ],
+    stackTitle: { en: "Core stack", pl: "Główny stack" },
+    statusTitle: { en: "Status", pl: "Status" },
+    availability: { en: "Availability", pl: "Dostępność" },
+    // shortcut: availability is static copy; update it here when it changes
+    availabilityValue: { en: "Open to B2B projects & consulting", pl: "Otwarty na projekty B2B i konsultacje" },
+    location: { en: "Location", pl: "Lokalizacja" },
+    experience: { en: "Commercial experience", pl: "Doświadczenie komercyjne" },
+    experienceValue: { en: "7+ years", pl: "7+ lat" },
+    localTime: { en: "Local time", pl: "Czas lokalny" },
   },
   work: {
     eyebrow: "Case studies",
-    title: { en: "Selected work, measured in results.", pl: "Wybrane projekty i ich wyniki." },
+    title: { en: "Selected projects & business impact", pl: "Wybrane projekty i ich wpływ na biznes" },
     note: {
       en: "Results are team outcomes I contributed to.",
       pl: "Wyniki to efekty pracy zespołów, w których działałem.",
@@ -83,35 +95,25 @@ export const ui = {
     beyond: { en: "Beyond code", pl: "Poza kodem" },
   },
   contact: {
-    title: { en: "Let's build something reliable.", pl: "Zbudujmy coś niezawodnego." },
-    text: {
-      en: "Have a web, mobile or backend project in mind? Get in touch.",
-      pl: "Masz w planach projekt webowy, mobilny lub backendowy? Napisz do mnie.",
+    title: {
+      en: "Need help with React/Node architecture or scaling your product? Let's talk.",
+      pl: "Potrzebujesz pomocy z architekturą React/Node albo ze skalowaniem produktu? Porozmawiajmy.",
     },
   },
 };
 
-export const stack: { id: string; label: T; items: string[] }[] = [
-  { id: "frontend", label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "HTML5", "CSS3"] },
-  { id: "mobile", label: "Mobile", items: ["React Native", "Tamagui", "Ionic"] },
-  {
-    id: "backend",
-    label: "Backend",
-    items: ["Node.js", "NestJS", "Express.js", "Python", "FastAPI", "Django", "Temporal", "tRPC", "REST APIs"],
-  },
-  {
-    id: "data",
-    label: { en: "Databases", pl: "Bazy danych" },
-    items: ["PostgreSQL", "MySQL", "MongoDB", "DynamoDB", "InfluxDB", "Redis", "Drizzle ORM"],
-  },
-  {
-    id: "devops",
-    label: { en: "Cloud & DevOps", pl: "Chmura i DevOps" },
-    items: ["AWS", "AWS Lambda", "Google Cloud", "Docker", "CI/CD", "Vercel"],
-  },
-  {
-    id: "tools",
-    label: { en: "Desktop & tools", pl: "Desktop i narzędzia" },
-    items: ["Electron", "Git", "Jest", "Claude Code", "Cursor AI", "GitHub Copilot"],
-  },
+// Core technologies where I make architectural decisions (also feeds JSON-LD knowsAbout).
+export const coreStack = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "React Native",
+  "Node.js",
+  "NestJS",
+  "Python",
+  "PostgreSQL",
+  "Temporal",
+  "tRPC",
+  "AWS",
+  "Docker",
 ];

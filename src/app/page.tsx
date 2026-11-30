@@ -1,11 +1,11 @@
 import { BackToTop } from "@/components/back-to-top";
-import { Bento } from "@/components/bento";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
+import { Overview } from "@/components/overview";
 import { Work } from "@/components/work";
-import { profile, stack, ui } from "@/lib/content";
+import { coreStack, profile, ui } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 // Schema.org structured data: tells Google this is a person's profile page.
@@ -20,7 +20,7 @@ const jsonLd = {
     sameAs: [profile.linkedin],
     address: { "@type": "PostalAddress", addressLocality: "Gliwice", addressCountry: "PL" },
     knowsLanguage: ["pl", "en"],
-    knowsAbout: stack.flatMap((g) => g.items),
+    knowsAbout: coreStack,
   },
 };
 
@@ -35,7 +35,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Bento />
+        <Overview />
         <Work />
         <Experience />
         <Contact />

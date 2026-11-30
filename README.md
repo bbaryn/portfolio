@@ -1,12 +1,12 @@
 # Portfolio — Bartłomiej Baryń
 
-Personal portfolio of a Senior Software Engineer (web, mobile & desktop): a single-page site with a hero, bento overview (web, mobile, architecture, tech stack, status), case studies and experience timeline, in English and Polish.
+Personal portfolio of a Senior Software Engineer (web, mobile & desktop): a single-page, typography-first site with a hero, overview (areas of work, core stack, status), case studies and experience, in English and Polish, light and dark.
 
 ## Stack
 
 - **Next.js 16** (App Router, static prerender) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** + **shadcn/ui** (Base UI)
-- Animations in plain CSS + Tailwind: entrance animations and a spring easing in `@theme`, CSS scroll-driven fade-ins and timeline, native smooth scrolling
+- No animation libraries: short CSS transitions on hover, native smooth scrolling, View Transitions for theme/language switches
 - **pnpm**
 
 ## Getting started
@@ -46,10 +46,8 @@ Playwright uses the installed **Google Chrome** (`channel: "chrome"`). Without C
 | --------------------------------- | ----------------------------------------------------------------------------- |
 | `src/lib/content/`                | All copy and CV data, one file per section; `{ en, pl }` pairs are translated |
 | `src/app/globals.css`             | Theme tokens (light + `.dark`); accent colour = `--brand*` variables          |
-| `src/app/effects.css`             | Glass, gradients, spotlight cards, beam and scroll animations                 |
-| `src/components/`                 | Page sections (`hero`, `work`, `experience`, `contact`, `nav`)                |
-| `src/components/bento/`           | One file per bento card                                                       |
-| `src/components/fx.tsx`           | Shared effects: `GlowCard`, `Magnetic`, `Reveal`, `SectionHeading`            |
+| `src/components/`                 | Page sections (`hero`, `overview`, `work`, `experience`, `contact`, `nav`)    |
+| `src/components/fx.tsx`           | Shared bits: `SectionHeading`, `ExtLink`, `TechList`, label and pill styles   |
 | `src/app/sitemap.ts`, `robots.ts` | SEO files; JSON-LD profile is in `src/app/page.tsx`                           |
 
 **Languages:** the PL/EN switch is client-side (React context + `localStorage`, first visit follows the browser language), so search engines index the English version.

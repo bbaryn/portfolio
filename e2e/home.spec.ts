@@ -10,7 +10,8 @@ test("home page renders the profile with one h1", async ({ page }) => {
 
 test("language choice survives a reload", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "pl", exact: true }).click();
+  // the switch is in the nav and the footer; use the nav one
+  await page.getByRole("banner").getByRole("button", { name: "pl", exact: true }).click();
   await expect(page.getByRole("link", { name: "Projekty", exact: true })).toBeVisible();
 
   await page.reload();

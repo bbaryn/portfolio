@@ -2,9 +2,9 @@
 
 import { Menu, X } from "lucide-react";
 import { useRef } from "react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { activePill } from "@/components/fx";
+import { LangSwitch } from "@/components/lang-switch";
 import { useLang } from "@/components/providers";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ui } from "@/lib/content";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const links = ["stack", "work", "experience", "contact"] as const;
 
 export function Nav() {
-  const { t, lang, setLang } = useLang();
+  const { t } = useLang();
   // Section picked in the phone menu: on close, focus moves there (WCAG 2.4.3) instead of back to the menu button.
   const picked = useRef<string | null>(null);
   const focusPicked = () => {
@@ -40,20 +40,7 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1">
-          <div role="group" aria-label="Language" className="flex rounded-full border border-border p-0.5">
-            {(["en", "pl"] as const).map((l) => (
-              <Button
-                key={l}
-                variant="ghost"
-                size="xs"
-                aria-pressed={lang === l}
-                onClick={() => setLang(l)}
-                className={cn("rounded-full px-2.5 font-mono uppercase", lang === l ? activePill : "text-muted-foreground")}
-              >
-                {l}
-              </Button>
-            ))}
-          </div>
+          <LangSwitch />
 
           <ThemeToggle />
 
