@@ -2,6 +2,7 @@
 
 import { Layers } from "lucide-react";
 import { useState } from "react";
+import { activePill } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,12 +28,7 @@ export function StackMatrix() {
             size="xs"
             aria-pressed={active === f.id}
             onClick={() => setActive(f.id)}
-            className={cn(
-              "rounded-full px-2.5",
-              active === f.id
-                ? "bg-foreground text-background hover:bg-brand-ink hover:text-background hover:shadow-[0_0_16px_-4px_rgb(var(--brand)/0.7)]"
-                : "text-muted-foreground",
-            )}
+            className={cn("rounded-full px-2.5", active === f.id ? activePill : "text-muted-foreground")}
           >
             {f.label}
           </Button>

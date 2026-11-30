@@ -8,6 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { ui } from "@/lib/content";
 import { cn, trackPointer } from "@/lib/utils";
 
+/** Active state of the pill toggles (language, stack filter): inverted, turns brand blue on hover.
+ *  The dark: hover classes override the ghost button's own `dark:hover:bg-muted/50`, which otherwise
+ *  wins in dark mode and leaves dark text on a dark pill. */
+export const activePill = cn(
+  "bg-foreground text-background hover:bg-brand-ink hover:text-background hover:shadow-[0_0_16px_-4px_rgb(var(--brand)/0.7)]",
+  "dark:hover:bg-brand-ink dark:hover:text-background",
+);
+
 /** Link to an outside site: new tab, arrow icon, and a screen-reader hint that it opens a new tab. */
 export function ExtLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   const { t } = useLang();

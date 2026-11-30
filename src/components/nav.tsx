@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useRef } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { activePill } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ui } from "@/lib/content";
@@ -47,12 +48,7 @@ export function Nav() {
                 size="xs"
                 aria-pressed={lang === l}
                 onClick={() => setLang(l)}
-                className={cn(
-                  "rounded-full px-2.5 font-mono uppercase",
-                  lang === l
-                    ? "bg-foreground text-background hover:bg-brand-ink hover:text-background hover:shadow-[0_0_16px_-4px_rgb(var(--brand)/0.7)]"
-                    : "text-muted-foreground",
-                )}
+                className={cn("rounded-full px-2.5 font-mono uppercase", lang === l ? activePill : "text-muted-foreground")}
               >
                 {l}
               </Button>
