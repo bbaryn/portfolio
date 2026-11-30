@@ -72,7 +72,6 @@ export const ui = {
     location: { en: "Location", pl: "Lokalizacja" },
     experience: { en: "Commercial experience", pl: "Doświadczenie komercyjne" },
     experienceValue: { en: "7+ years", pl: "7+ lat" },
-    localTime: { en: "Local time", pl: "Czas lokalny" },
   },
   work: {
     eyebrow: "Case studies",

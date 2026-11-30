@@ -43,6 +43,11 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      # Same suite as the pre-push hook, so a push that skips the hook (--no-verify, web edits) still can't deploy a regression.
+      # Runs in the runner's preinstalled Google Chrome; Playwright starts `pnpm dev` itself.
+      - name: E2E tests
+        run: pnpm test:e2e
+
       # Served from the custom domain root, so the base path is empty. Without a custom domain Pages serves a project repo
       # from /<repo>: then set PAGES_BASE_PATH=/<repo> and SITE_URL=https://<owner>.github.io/<repo>.
       - name: Build

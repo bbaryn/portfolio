@@ -32,13 +32,16 @@ export function ThemeToggle() {
     const vt = viewTransition(() => flushSync(() => setTheme(dark ? "light" : "dark")));
     if (!vt) return root.classList.remove("theme-vt");
     // the new theme grows as a circle from the button until it covers the farthest corner
-    vt.ready.then(() => {
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-        { duration: 550, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
+    vt.ready.then(
+      () => {
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      },
+      () => {},
+    ); // skipped (e.g. a second click mid-animation): nothing to animate
     vt.finished.finally(() => root.classList.remove("theme-vt"));
   };
 

@@ -65,11 +65,14 @@ function CopyEmail() {
     return () => clearTimeout(id);
   }, [copied]);
 
+  // inside a promise, so a missing clipboard API (plain http) also lands in the mailto fallback instead of throwing
   const copy = () =>
-    navigator.clipboard.writeText(profile.email).then(
-      () => setCopied(true),
-      () => (location.href = `mailto:${profile.email}`),
-    );
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(profile.email))
+      .then(
+        () => setCopied(true),
+        () => (location.href = `mailto:${profile.email}`),
+      );
 
   const Icon = copied ? Check : Copy;
   return (

@@ -5,29 +5,13 @@ import { Card, chip, label, SectionHeading } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { coreStack, ui } from "@/lib/content";
 import { Database, Layers, Server } from "lucide-react";
-import { useMemo, useSyncExternalStore } from "react";
 
 const o = ui.overview;
 const icons = [Server, Layers, Database];
 
-const tick = (cb: () => void) => {
-  const id = setInterval(cb, 15_000);
-  return () => clearInterval(id);
-};
-
 /** Overview: three areas of work, the core stack and current status. Plain typography, no mockups. */
 export function Overview() {
-  const { t, lang } = useLang();
-  const fmt = useMemo(
-    () => new Intl.DateTimeFormat(lang === "pl" ? "pl-PL" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw" }),
-    [lang],
-  );
-  // real time in Gliwice; "--:--" in the static HTML, filled in after hydration
-  const time = useSyncExternalStore(
-    tick,
-    () => fmt.format(Date.now()),
-    () => "--:--",
-  );
+  const { t } = useLang();
 
   const status = [
     [o.availability, t(o.availabilityValue)],
