@@ -53,9 +53,8 @@ export function Hero() {
             {ui.hero.role}
           </span>
         </h1>
-        <p className="rise mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg" style={step(4)}>
-          {t(ui.hero.summary)}
-        </p>
+        {/* no entrance animation: this paragraph is the LCP element, a delayed fade-in pushed LCP back ~0.7 s on mobile */}
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{t(ui.hero.summary)}</p>
 
         <div className="rise mt-10 flex flex-wrap gap-4" style={step(5)}>
           <Magnetic>

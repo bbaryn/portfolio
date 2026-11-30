@@ -35,15 +35,20 @@ export function Phone() {
           </AnimatePresence>
         </div>
       </div>
-      <div className="flex gap-1.5">
+      <div className="flex">
         {screens.map((s, k) => (
+          // 24px tap target (WCAG 2.5.8) around a small visual dot
           <button
             key={s.name}
             aria-label={s.name}
             aria-pressed={k === i}
             onClick={() => setI(k)}
-            className={cn("h-1.5 rounded-full transition-all", k === i ? "w-6 bg-brand" : "w-1.5 bg-zinc-300 hover:bg-zinc-400")}
-          />
+            className="group grid h-6 min-w-6 place-items-center"
+          >
+            <span
+              className={cn("h-1.5 rounded-full transition-all", k === i ? "w-6 bg-brand" : "w-1.5 bg-zinc-300 group-hover:bg-zinc-400")}
+            />
+          </button>
         ))}
       </div>
     </div>
