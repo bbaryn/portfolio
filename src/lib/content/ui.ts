@@ -94,13 +94,21 @@ export const ui = {
 export const stack: { id: string; label: T; items: string[] }[] = [
   { id: "frontend", label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "HTML5", "CSS3"] },
   { id: "mobile", label: "Mobile", items: ["React Native", "Tamagui", "Ionic"] },
-  { id: "backend", label: "Backend", items: ["Node.js", "NestJS", "Express.js", "Python", "FastAPI", "Django", "Temporal", "REST APIs"] },
+  {
+    id: "backend",
+    label: "Backend",
+    items: ["Node.js", "NestJS", "Express.js", "Python", "FastAPI", "Django", "Temporal", "tRPC", "REST APIs"],
+  },
   {
     id: "data",
     label: { en: "Databases", pl: "Bazy danych" },
     items: ["PostgreSQL", "MySQL", "MongoDB", "DynamoDB", "InfluxDB", "Redis", "Drizzle ORM"],
   },
-  { id: "devops", label: { en: "Cloud & DevOps", pl: "Chmura i DevOps" }, items: ["AWS", "AWS Lambda", "Docker", "CI/CD", "Vercel"] },
+  {
+    id: "devops",
+    label: { en: "Cloud & DevOps", pl: "Chmura i DevOps" },
+    items: ["AWS", "AWS Lambda", "Google Cloud", "Docker", "CI/CD", "Vercel"],
+  },
   {
     id: "tools",
     label: { en: "Desktop & tools", pl: "Desktop i narzędzia" },

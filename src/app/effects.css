@@ -54,7 +54,7 @@
 
   /* cursor glow in the hero; --x/--y come from trackPointer */
   .hero-spot {
-    background: radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), rgb(var(--brand) / 0.12), transparent 60%);
+    background: radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), rgb(var(--brand) / var(--spot-hero)), transparent 60%);
   }
 
   /* spotlight card: border (::before) and surface (::after) light up under the cursor */
@@ -90,7 +90,7 @@
   }
   .spotlight::after {
     inset: 0;
-    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--brand) / 0.07), transparent 45%);
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--brand) / var(--spot-card)), transparent 45%);
     opacity: 0;
     transition: opacity 0.3s;
   }

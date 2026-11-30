@@ -58,6 +58,6 @@ Playwright uses the installed **Google Chrome** (`channel: "chrome"`). Without C
 
 Deployed to **GitHub Pages** by `.github/workflows/ci.yml` on every push to `main`: lint → typecheck → unit tests → static build → deploy.
 
-One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+One-time setup: repo **Settings → Pages → Source: GitHub Actions**, and **Custom domain: `bbaryn.dev`** (with the DNS records GitHub shows; enable "Enforce HTTPS").
 
-The site is a static export (`output: "export"`). The workflow derives `PAGES_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` (used by the sitemap, robots.txt, canonical URL and JSON-LD) from the repository name: the `<owner>.github.io` repo is served from `https://<owner>.github.io/`, any other repo from `https://<owner>.github.io/<repo>/`. With a custom domain, use an empty base path.
+The site is a static export (`output: "export"`) served from the root of the custom domain, so the base path is empty. The workflow sets `NEXT_PUBLIC_SITE_URL=https://bbaryn.dev` (used by the sitemap, robots.txt, canonical URL and JSON-LD) and checks that asset links start at `/_next/`. Without a custom domain Pages serves a project repo from `https://<owner>.github.io/<repo>/`; then set `PAGES_BASE_PATH=/<repo>` and the matching `SITE_URL` in the workflow.

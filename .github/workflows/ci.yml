@@ -43,17 +43,16 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      # The <owner>.github.io repo is served from the domain root; any other repo from /<repo>, so asset paths need that prefix.
-      # With a custom domain, use an empty base path.
+      # Served from the custom domain root, so the base path is empty. Without a custom domain Pages serves a project repo
+      # from /<repo>: then set PAGES_BASE_PATH=/<repo> and SITE_URL=https://<owner>.github.io/<repo>.
       - name: Build
         run: |
-          if [ "$REPO" = "$OWNER.github.io" ]; then base=""; else base="/$REPO"; fi
-          PAGES_BASE_PATH="$base" NEXT_PUBLIC_SITE_URL="https://$OWNER.github.io$base" pnpm build
-          # guard: CSS/JS links must carry the base path, otherwise Pages serves an unstyled page
-          grep -q "href=\"$base/_next/" out/index.html
+          PAGES_BASE_PATH="" NEXT_PUBLIC_SITE_URL="$SITE_URL" pnpm build
+          # guards: assets must load from the domain root (a /<repo> prefix gives an unstyled page), canonical must be the domain
+          grep -q 'href="/_next/' out/index.html
+          grep -q "$SITE_URL" out/index.html
         env:
-          REPO: ${{ github.event.repository.name }}
-          OWNER: ${{ github.repository_owner }}
+          SITE_URL: https://bbaryn.dev
 
       - uses: actions/upload-pages-artifact@v5
         with:

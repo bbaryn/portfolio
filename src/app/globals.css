@@ -116,6 +116,9 @@
   --brand: 37 99 235; /* blue-600: fills, glows, beams */
   --brand-ink: 29 78 216; /* blue-700: accent text and icons (AA contrast on white) */
   --brand-2: 56 189 248; /* sky-400: secondary accent */
+  /* cursor spotlight strength: light backgrounds need a more saturated glow than dark ones (see .dark) */
+  --spot-hero: 0.28;
+  --spot-card: 0.16;
   --background: #f6f7fb;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -157,6 +160,8 @@
   --brand: 59 130 246; /* blue-500 */
   --brand-ink: 96 165 250; /* blue-400: accent text, ~7:1 on the background */
   --brand-2: 56 189 248; /* sky-400 */
+  --spot-hero: 0.24;
+  --spot-card: 0.14;
   --background: #0b0d14;
   --foreground: oklch(0.95 0.005 264);
   --card: oklch(0.2 0.012 264);
@@ -189,6 +194,15 @@
   }
   html.dark {
     color-scheme: dark;
+  }
+  /* Scrollbar: slim, brand-tinted thumb on a transparent track; follows light/dark through the tokens.
+     Standard properties (Chrome 121+, Firefox, Safari 18.2+); older browsers keep the native bar. */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--brand) / 0.45) transparent;
+  }
+  html:hover {
+    scrollbar-color: rgb(var(--brand) / 0.7) transparent;
   }
   /* Polish visitors: the server HTML is English. The inline script in layout.tsx adds .lang-pending, which hides the page
      and holds its entrance animations until React swaps in the Polish copy (providers.tsx), so they play once, in Polish,
