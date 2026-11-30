@@ -48,7 +48,8 @@ export function StackMatrix() {
                 <Badge
                   variant="outline"
                   className={cn(
-                    "h-7 cursor-default rounded-lg border-border bg-card px-2.5 text-[13px] font-normal transition-all duration-300 hover:border-brand/60 hover:shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
+                    "h-7 cursor-default rounded-lg border-border bg-card px-2.5 text-[13px] font-normal transition-all",
+                    "duration-300 hover:border-brand/60 hover:shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
                     on && "border-brand/60 bg-brand/10 text-brand-ink shadow-[0_0_16px_-6px_rgb(var(--brand)/0.6)]",
                     dim && "opacity-25",
                   )}

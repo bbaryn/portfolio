@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 /** The three screens of the concept invoice app shown inside <Phone />. */
 
@@ -19,7 +20,12 @@ function ScanScreen() {
         {[70, 45, 85, 60, 40, 75, 55, 65].map((w, k) => (
           <div key={k} className="mb-2.5 h-1.5 rounded bg-white/15" style={{ width: `${w}%` }} />
         ))}
-        <div className="absolute inset-x-0 h-10 animate-[scan_2.4s_ease-in-out_infinite] bg-linear-to-b from-transparent via-brand-2/40 to-transparent" />
+        <div
+          className={cn(
+            "absolute inset-x-0 h-10 animate-[scan_2.4s_ease-in-out_infinite]",
+            "bg-linear-to-b from-transparent via-brand-2/40 to-transparent",
+          )}
+        />
       </div>
       <div className="mt-3 rounded-lg bg-brand/20 py-2 text-center text-[11px] font-medium text-brand">AI · OCR running…</div>
     </div>

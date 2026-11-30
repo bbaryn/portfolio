@@ -71,8 +71,18 @@ export function Nav() {
               )}
             >
               {/* hamburger morphs into an X while the menu is open */}
-              <Menu className="transition-all duration-300 group-data-popup-open:rotate-90 group-data-popup-open:scale-0 group-data-popup-open:opacity-0" />
-              <X className="absolute -rotate-90 scale-0 opacity-0 transition-all duration-300 group-data-popup-open:rotate-0 group-data-popup-open:scale-100 group-data-popup-open:opacity-100" />
+              <Menu
+                className={cn(
+                  "transition-all duration-300 group-data-popup-open:rotate-90 group-data-popup-open:scale-0",
+                  "group-data-popup-open:opacity-0",
+                )}
+              />
+              <X
+                className={cn(
+                  "absolute -rotate-90 scale-0 opacity-0 transition-all duration-300 group-data-popup-open:rotate-0",
+                  "group-data-popup-open:scale-100 group-data-popup-open:opacity-100",
+                )}
+              />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
@@ -89,7 +99,10 @@ export function Nav() {
                     </a>
                   )}
                   onClick={() => (picked.current = id)}
-                  className="min-h-11 cursor-pointer rounded-xl px-3 text-base transition-colors focus:bg-brand/10 focus:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-ink"
+                  className={cn(
+                    "min-h-11 cursor-pointer rounded-xl px-3 text-base transition-colors focus:bg-brand/10 focus:text-brand-ink",
+                    "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-ink",
+                  )}
                 >
                   {t(ui.nav[id])}
                 </DropdownMenuItem>

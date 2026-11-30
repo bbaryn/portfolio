@@ -21,7 +21,10 @@ export function ExtLink({ href, className, children }: { href: string; className
       {children}
       <ArrowUpRight
         aria-hidden
-        className="ml-0.5 inline size-[0.9em] align-[-0.1em] text-brand-ink transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+        className={cn(
+          "ml-0.5 inline size-[0.9em] align-[-0.1em] text-brand-ink transition-transform",
+          "group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5",
+        )}
       />
       <span className="sr-only"> {t(ui.newTab)}</span>
     </a>
