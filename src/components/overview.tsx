@@ -1,10 +1,11 @@
 "use client";
 
-import { Database, Layers, Server } from "lucide-react";
-import { useMemo, useSyncExternalStore } from "react";
+import { Architecture } from "@/components/architecture";
 import { Card, chip, label, SectionHeading } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { coreStack, ui } from "@/lib/content";
+import { Database, Layers, Server } from "lucide-react";
+import { useMemo, useSyncExternalStore } from "react";
 
 const o = ui.overview;
 const icons = [Server, Layers, Database];
@@ -32,12 +33,11 @@ export function Overview() {
     [o.availability, t(o.availabilityValue)],
     [o.location, t(ui.hero.location)],
     [o.experience, t(o.experienceValue)],
-    [o.localTime, time],
   ] as const;
 
   return (
     <section id="stack" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
-      <SectionHeading eyebrow={t(o.eyebrow)} title={t(o.title)} />
+      <SectionHeading index={1} eyebrow={t(o.eyebrow)} title={t(o.title)} />
 
       <div className="grid gap-6 md:grid-cols-3">
         {o.areas.map((a, k) => {
@@ -56,6 +56,8 @@ export function Overview() {
           );
         })}
       </div>
+
+      <Architecture />
 
       <div className="mt-6 grid gap-6 md:grid-cols-5">
         <Card className="p-7 md:col-span-3">

@@ -96,12 +96,22 @@ export function TechList({ tech, className }: { tech: string[]; className?: stri
   );
 }
 
-export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+/** Swiss-grid section marker: a full-width hairline with the section number and name in mono. */
+export function SectionRule({ index, eyebrow }: { index: number; eyebrow: string }) {
   return (
-    <div className="mb-14 max-w-3xl">
-      <p className="mb-3 font-mono text-xs tracking-[0.2em] text-brand-ink uppercase">{eyebrow}</p>
-      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-sm text-muted-foreground">{text}</p>}
+    <p className="mb-10 flex items-baseline gap-4 border-t border-border/60 pt-5 font-mono text-xs tracking-[0.2em] uppercase">
+      <span className="text-brand-ink">{String(index).padStart(2, "0")}</span>
+      <span className="text-muted-foreground">{eyebrow}</span>
+    </p>
+  );
+}
+
+export function SectionHeading({ index, eyebrow, title, text }: { index: number; eyebrow: string; title: string; text?: string }) {
+  return (
+    <div className="mb-16">
+      <SectionRule index={index} eyebrow={eyebrow} />
+      <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
+      {text && <p className="mt-4 max-w-3xl text-sm text-muted-foreground">{text}</p>}
     </div>
   );
 }

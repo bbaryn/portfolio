@@ -9,19 +9,19 @@ export function Work() {
 
   return (
     <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
-      <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
+      <SectionHeading index={2} eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
       <div className="space-y-8">
         {caseStudies.map((c, i) => (
           // left: who, when, what and the numbers; right: problem, solution, responsibilities
-          <Card key={c.title} beam={i === 0} className="grid gap-8 p-7 sm:p-10 md:grid-cols-[2fr_3fr] md:gap-14">
-            <div>
+          <Card key={c.title} beam={i === 0} className="grid gap-8 p-7 sm:p-10 md:grid-cols-[2fr_3fr] md:gap-0">
+            <div className="md:pr-12">
               <p className="text-sm text-brand-ink">{t(c.client)}</p>
               <p className="mt-1 font-mono text-xs text-muted-foreground">{t(c.period)}</p>
               <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
                 {c.url ? <ExtLink href={c.url}>{c.title}</ExtLink> : c.title}
               </h3>
               {c.metrics.length > 0 && (
-                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-border/60 pt-6">
                   {c.metrics.map((m) => (
                     <div key={m.value} className="flex flex-col-reverse">
                       <dt className="mt-1 text-xs text-muted-foreground">{t(m.label)}</dt>
@@ -32,7 +32,7 @@ export function Work() {
               )}
             </div>
 
-            <div className="space-y-6 text-sm leading-relaxed text-pretty">
+            <div className="space-y-6 text-sm leading-relaxed text-pretty md:border-l md:border-border/60 md:pl-12">
               <Block title={t(ui.work.problem)}>{t(c.problem)}</Block>
               <Block title={t(ui.work.solution)}>{t(c.solution)}</Block>
               <Block title={t(ui.work.responsibilities)}>

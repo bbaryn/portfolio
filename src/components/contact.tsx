@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Mail } from "lucide-react";
-import { Card, Magnetic } from "@/components/fx";
+import { Card, Magnetic, SectionRule } from "@/components/fx";
 import { LangSwitch } from "@/components/lang-switch";
 import { useLang } from "@/components/providers";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,6 +16,7 @@ export function Contact() {
 
   return (
     <section id="contact" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 pt-28 pb-10 sm:pt-36">
+      <SectionRule index={4} eyebrow={t(ui.nav.contact)} />
       <Card beam className="px-6 py-14 text-center sm:px-12 sm:py-16">
         {/* soft brand light from the top edge */}
         <div

@@ -99,7 +99,28 @@
   }
 }
 
+/* Architecture diagram connector: a hairline with a light travelling along it (down on phones, right from md up).
+   The link into the active step turns brand blue. */
+.flow {
+  --flow-dir: 180deg;
+  background-color: var(--color-border);
+}
+.flow-on {
+  background-color: rgb(var(--brand) / 0.5);
+}
+@media (width >= 48rem) {
+  .flow {
+    --flow-dir: 90deg;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .flow {
+    background-image: linear-gradient(var(--flow-dir), transparent 35%, rgb(var(--brand)) 50%, transparent 65%);
+    background-size: 200% 200%;
+    animation: flow 2.4s linear infinite;
+  }
+
   /* cards fade up as they scroll in; driven by the scroll position, off the main thread */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -142,5 +163,13 @@
 @keyframes beam-spin {
   to {
     --beam-angle: 360deg;
+  }
+}
+@keyframes flow {
+  from {
+    background-position: 120% 120%;
+  }
+  to {
+    background-position: -20% -20%;
   }
 }

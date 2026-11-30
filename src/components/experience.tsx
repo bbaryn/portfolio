@@ -10,7 +10,7 @@ export function Experience() {
 
   return (
     <section id="experience" tabIndex={-1} className="outline-none mx-auto max-w-5xl overflow-x-clip px-4 py-28 sm:py-36">
-      <SectionHeading eyebrow={t(e.eyebrow)} title={t(e.title)} text={t(e.note)} />
+      <SectionHeading index={3} eyebrow={t(e.eyebrow)} title={t(e.title)} text={t(e.note)} />
 
       {/* timeline: a line down the left with a dot per company; a brand line fills it as you scroll (.timeline-fill) */}
       <div className="timeline-scope relative ml-1">

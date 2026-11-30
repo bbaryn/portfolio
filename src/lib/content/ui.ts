@@ -105,12 +105,17 @@ export const ui = {
 // Core technologies where I make architectural decisions (also feeds JSON-LD knowsAbout).
 export const coreStack = [
   "TypeScript",
+  "JavaScript",
   "React",
   "Next.js",
   "React Native",
+  "Redux",
+  "Tailwind CSS",
   "Node.js",
   "NestJS",
+  "REST APIs",
   "Python",
+  "FastAPI",
   "PostgreSQL",
   "Temporal",
   "tRPC",
