@@ -20,7 +20,7 @@ export function Nav() {
     const el = picked.current && document.getElementById(picked.current);
     picked.current = null;
     if (!el) return true; // closed without a pick (Esc, outside click): default, back to the button
-    el.focus({ preventScroll: true }); // Lenis does the smooth scroll
+    el.focus({ preventScroll: true }); // the link's own smooth scroll (CSS scroll-behavior) moves the page
     return false;
   };
 

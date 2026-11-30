@@ -1,7 +1,5 @@
 "use client";
 
-import { ReactLenis } from "lenis/react";
-import { MotionConfig, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import type { Lang, T } from "@/lib/content";
@@ -11,7 +9,6 @@ const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang
 
 export function Providers({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
-  const reduce = useReducedMotion();
 
   // shortcut: language is a client-side toggle (no /pl route), so search engines index EN only; move to next-intl routing if PL SEO matters.
   // The inline script in layout.tsx already picked the language (saved choice, else the browser's) and set <html lang>.
@@ -37,14 +34,7 @@ export function Providers({ children }: { children: ReactNode }) {
     } catch {}
   };
 
-  return (
-    <LangCtx value={{ lang, setLang }}>
-      <MotionConfig reducedMotion="user">
-        {!reduce && <ReactLenis root options={{ anchors: true, lerp: 0.1 }} />}
-        {children}
-      </MotionConfig>
-    </LangCtx>
-  );
+  return <LangCtx value={{ lang, setLang }}>{children}</LangCtx>;
 }
 
 export function useLang() {

@@ -1,14 +1,24 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import { screens } from "./phone-screens";
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+const subscribe = (cb: () => void) => {
+  const mq = matchMedia(reducedMotion);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
 /** Mobile card: phone mockup that auto-cycles through the concept app screens. */
 export function Phone() {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useSyncExternalStore(
+    subscribe,
+    () => matchMedia(reducedMotion).matches,
+    () => false,
+  );
 
   useEffect(() => {
     if (reduce) return; // no auto-advancing content for reduced-motion users; dots still work
@@ -26,18 +36,20 @@ export function Phone() {
       >
         <div className="absolute top-3.5 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black" />
         <div className="relative h-full overflow-hidden rounded-[1.9rem] bg-linear-to-b from-zinc-900 to-zinc-950 text-white">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={i}
-              className="h-full"
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+          {/* all screens stacked: the active one slides in from the right, the previous one leaves to the left */}
+          {screens.map((s, k) => (
+            <div
+              key={s.name}
+              aria-hidden={k !== i}
+              className={cn(
+                "absolute inset-0 transition-[opacity,translate,visibility] duration-500 ease-spring",
+                k === i ? "visible translate-x-0 opacity-100" : "invisible opacity-0",
+                k !== i && (k === (i - 1 + screens.length) % screens.length ? "-translate-x-6" : "translate-x-6"),
+              )}
             >
-              {screens[i].node}
-            </motion.div>
-          </AnimatePresence>
+              {s.node}
+            </div>
+          ))}
         </div>
       </div>
       <div className="flex">

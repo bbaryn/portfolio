@@ -1,5 +1,5 @@
-// jsdom has no window.matchMedia. Reporting "prefers-reduced-motion" makes Providers skip Lenis
-// (which also needs ResizeObserver etc.) and keeps tests free of animations.
+// jsdom has no window.matchMedia (used by the theme toggle and the phone mockup).
+// Reporting "prefers-reduced-motion" keeps tests free of animations and view transitions.
 if (!window.matchMedia) {
   window.matchMedia = (query: string) =>
     ({

@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, useSpring } from "motion/react";
 import type { ComponentProps, PointerEvent, ReactNode } from "react";
 import { useLang } from "@/components/providers";
 import { Badge } from "@/components/ui/badge";
@@ -54,8 +53,6 @@ export function TechTags({ tech, className }: { tech: string[]; className?: stri
   );
 }
 
-const spring = { stiffness: 220, damping: 18, mass: 0.4 };
-
 /** Glass card whose border and surface light up under the cursor. `beam` adds a rotating border light. */
 export function GlowCard({ className, children, beam, ...props }: ComponentProps<"div"> & { beam?: boolean }) {
   return (
@@ -66,23 +63,31 @@ export function GlowCard({ className, children, beam, ...props }: ComponentProps
   );
 }
 
-/** Pulls its child slightly towards the cursor. */
+/** Pulls its child slightly towards the cursor (mouse only). Writes CSS vars, so no re-renders; the springy follow
+ *  is a CSS transition on `translate` (ease-spring in globals.css). Reduced motion: no movement. */
 export function Magnetic({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  const x = useSpring(0, spring);
-  const y = useSpring(0, spring);
-
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width / 2) * 0.3);
-    y.set((e.clientY - r.top - r.height / 2) * 0.3);
+    e.currentTarget.style.setProperty("--mx", `${(e.clientX - r.left - r.width / 2) * 0.3}px`);
+    e.currentTarget.style.setProperty("--my", `${(e.clientY - r.top - r.height / 2) * 0.3}px`);
+  };
+  const reset = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty("--mx", "0px");
+    e.currentTarget.style.setProperty("--my", "0px");
   };
 
   return (
-    <motion.div onPointerMove={onMove} onPointerLeave={() => (x.set(0), y.set(0))} style={{ x, y }} className="inline-block">
+    <div
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      className={cn(
+        "inline-block [--mx:0px] [--my:0px] translate-x-(--mx) translate-y-(--my)",
+        "transition-[translate] duration-500 ease-spring motion-reduce:translate-none",
+      )}
+    >
       {children}
-    </motion.div>
+    </div>
   );
 }
 

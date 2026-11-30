@@ -6,7 +6,7 @@ Personal portfolio of a Senior Software Engineer (web, mobile & desktop): a sing
 
 - **Next.js 16** (App Router, static prerender) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** + **shadcn/ui** (Base UI)
-- **Motion** (springs, magnetic buttons) + **Lenis** (smooth scroll); section fade-ins are CSS scroll-driven animations
+- Animations in plain CSS + Tailwind: entrance animations and a spring easing in `@theme`, CSS scroll-driven fade-ins and timeline, native smooth scrolling
 - **pnpm**
 
 ## Getting started

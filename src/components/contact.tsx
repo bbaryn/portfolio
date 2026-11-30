@@ -47,7 +47,7 @@ export function Contact() {
 
       <footer className="mt-16 flex flex-col items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
         <p>© {profile.name}</p>
-        <p className="font-mono">Next.js · Tailwind CSS · shadcn/ui · Motion · Lenis</p>
+        <p className="font-mono">Next.js · Tailwind CSS · shadcn/ui</p>
       </footer>
     </section>
   );

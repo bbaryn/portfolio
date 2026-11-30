@@ -147,6 +147,11 @@
     transform: translateY(48px) scale(0.97);
   }
 }
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
@@ -158,6 +163,10 @@
 }
 .draw-scope {
   view-timeline: --draw;
+}
+/* experience timeline: the line fills as the list scrolls through the viewport */
+.timeline-scope {
+  view-timeline: --timeline;
 }
 
 /* Scroll-driven fade-ins: progress follows the scroll position, run by the browser off the main thread.
@@ -173,6 +182,12 @@
       animation: draw linear both;
       animation-timeline: --draw;
       animation-range: entry 40% cover 60%;
+    }
+    /* starts when the list top reaches 75% of the viewport, ends when its bottom reaches 60% */
+    .timeline-fill {
+      animation: grow linear both;
+      animation-timeline: --timeline;
+      animation-range: cover 25vh cover calc(100% - 60vh);
     }
   }
 }

@@ -1,27 +1,22 @@
 "use client";
 
-import { motion, useScroll } from "motion/react";
-import { useRef } from "react";
 import { ExtLink, GlowCard, Reveal, SectionHeading, TechTags } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { beyondCode, experience, languages, ui } from "@/lib/content";
 
 export function Experience() {
   const { t } = useLang();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const e = ui.experience;
 
   return (
     <section id="experience" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
       <SectionHeading eyebrow={t(e.eyebrow)} title={t(e.title)} text={t(e.note)} />
 
-      <div ref={ref} className="relative ml-1">
+      <div className="timeline-scope relative ml-1">
         {/* timeline fills as you scroll */}
-        <motion.div
+        <div
           aria-hidden
-          style={{ scaleY: scrollYProgress }}
-          className="absolute top-0 left-0 z-10 h-full w-px origin-top bg-linear-to-b from-brand via-brand-2 to-brand/0"
+          className="timeline-fill absolute top-0 left-0 z-10 h-full w-px origin-top bg-linear-to-b from-brand via-brand-2 to-brand/0"
         />
         <ol className="border-l border-border">
           {experience.map((job) => (
