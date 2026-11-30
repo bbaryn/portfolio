@@ -84,6 +84,12 @@ export const ui = {
     problem: "Problem",
     solution: { en: "Solution", pl: "Rozwiązanie" },
     responsibilities: { en: "Responsibilities", pl: "Zakres odpowiedzialności" },
+    stack: "Stack",
+    view: { en: "Case study view", pl: "Widok case study" },
+    views: [
+      { en: "Business", pl: "Biznes" },
+      { en: "Under the hood", pl: "Pod maską" },
+    ],
   },
   experience: {
     eyebrow: { en: "Experience", pl: "Doświadczenie" },

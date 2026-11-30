@@ -29,9 +29,15 @@ const links = [
       " 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729" +
       "v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
   },
+  {
+    name: `Email: ${profile.email}`,
+    href: `mailto:${profile.email}`,
+    // filled envelope (Material Icons, Apache 2.0), to match the solid brand marks
+    d: "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z",
+  },
 ];
 
-/** GitHub and LinkedIn as icon links: muted, turn brand blue and lift slightly on hover. */
+/** GitHub, LinkedIn and email as icon links: muted, turn brand blue and lift slightly on hover. */
 export function Social({ className, ...props }: ComponentProps<"ul">) {
   const { t } = useLang();
   return (
@@ -40,8 +46,7 @@ export function Social({ className, ...props }: ComponentProps<"ul">) {
         <li key={l.name}>
           <a
             href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
             className={cn(
               "grid size-10 place-items-center rounded-full text-muted-foreground",
               "transition-[color,translate] duration-150 hover:-translate-y-0.5 hover:text-brand-ink",
@@ -51,7 +56,7 @@ export function Social({ className, ...props }: ComponentProps<"ul">) {
               <path d={l.d} />
             </svg>
             <span className="sr-only">
-              {l.name} {t(ui.newTab)}
+              {l.name} {l.href.startsWith("http") && t(ui.newTab)}
             </span>
           </a>
         </li>
