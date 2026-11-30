@@ -102,6 +102,8 @@ export const ui = {
     beyond: { en: "Beyond code", pl: "Poza kodem" },
   },
   contact: {
+    copy: { en: "Copy email", pl: "Kopiuj e-mail" },
+    copied: { en: "Copied", pl: "Skopiowano" },
     title: {
       en: "Need help with React/Node architecture or scaling your product? Let's talk.",
       pl: "Potrzebujesz pomocy z architekturą React/Node albo ze skalowaniem produktu? Porozmawiajmy.",

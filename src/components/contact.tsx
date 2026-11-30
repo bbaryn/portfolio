@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Card, Magnetic, SectionRule } from "@/components/fx";
 import { LangSwitch } from "@/components/lang-switch";
 import { useLang } from "@/components/providers";
@@ -24,26 +25,20 @@ export function Contact() {
         <h2 className="relative mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t(ui.contact.title)}</h2>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <Magnetic>
-            <a
-              href={`mailto:${profile.email}`}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 rounded-full bg-foreground px-5 text-background transition-colors duration-150 hover:bg-foreground/85",
-              )}
-            >
-              <Mail />
-              {profile.email}
-            </a>
+            <CopyEmail />
           </Magnetic>
           <Magnetic>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-full px-5")}
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group h-11 rounded-full px-5")}
             >
               LinkedIn
-              <ArrowUpRight aria-hidden />
+              <ArrowUpRight
+                aria-hidden
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
               <span className="sr-only">{t(ui.newTab)}</span>
             </a>
           </Magnetic>
@@ -56,5 +51,48 @@ export function Contact() {
         <LangSwitch className="w-fit sm:ml-auto" />
       </footer>
     </section>
+  );
+}
+
+/** One click copies the address and says so for 2 s; if the clipboard is blocked, falls back to mailto. */
+function CopyEmail() {
+  const { t } = useLang();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(id);
+  }, [copied]);
+
+  const copy = () =>
+    navigator.clipboard.writeText(profile.email).then(
+      () => setCopied(true),
+      () => (location.href = `mailto:${profile.email}`),
+    );
+
+  const Icon = copied ? Check : Copy;
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={`${t(ui.contact.copy)}: ${profile.email}`}
+      className={cn(
+        buttonVariants({ size: "lg" }),
+        "h-11 rounded-full bg-foreground px-5 text-background transition-colors duration-150 hover:bg-foreground/85",
+      )}
+    >
+      <Icon className={cn(copied && "text-emerald-400 dark:text-emerald-600")} />
+      {/* both labels share one cell, so the button keeps the email's width and does not jump */}
+      <span className="grid">
+        <span className={cn("col-start-1 row-start-1 transition-opacity duration-150", copied && "opacity-0")}>{profile.email}</span>
+        <span aria-hidden className={cn("col-start-1 row-start-1 transition-opacity duration-150", !copied && "opacity-0")}>
+          {t(ui.contact.copied)}
+        </span>
+      </span>
+      <span aria-live="polite" className="sr-only">
+        {copied && t(ui.contact.copied)}
+      </span>
+    </button>
   );
 }

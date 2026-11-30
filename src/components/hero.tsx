@@ -32,7 +32,11 @@ export function Hero() {
           )}
           style={step(0)}
         >
-          <span aria-hidden className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgb(16_185_129/0.2)]" />
+          {/* availability dot with a slow ping; static for reduced motion */}
+          <span aria-hidden className="relative flex size-2">
+            <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
+            <span className="relative size-2 rounded-full bg-emerald-500" />
+          </span>
           {t(ui.overview.availabilityValue)} · {t(ui.hero.location)}
         </p>
 
