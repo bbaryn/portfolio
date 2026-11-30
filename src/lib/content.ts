@@ -65,6 +65,7 @@ export const ui = {
     },
     problem: "Problem",
     solution: { en: "Solution", pl: "Rozwiązanie" },
+    responsibilities: { en: "Responsibilities", pl: "Zakres odpowiedzialności" },
   },
   experience: {
     eyebrow: { en: "Experience", pl: "Doświadczenie" },
@@ -105,6 +106,7 @@ export const caseStudies: {
   problem: T;
   solution: T;
   metrics: { value: string; label: T }[];
+  responsibilities: T[];
   tech: string[];
 }[] = [
   {
@@ -116,10 +118,22 @@ export const caseStudies: {
       pl: "Platforma travel, loyalty i ubezpieczeń przetwarzająca miliony transakcji potrzebowała skuteczniejszej ochrony przed nadużyciami.",
     },
     solution: {
-      en: "As part of the anti-fraud team: real-time data-validation workflows on AWS Lambda and Node.js, on high-load systems built for low latency and fault tolerance, with integration standards across 3+ teams.",
-      pl: "W zespole anti-fraud: walidacja danych w czasie rzeczywistym na AWS Lambda i Node.js, w systemach o dużym obciążeniu, z naciskiem na niskie opóźnienia, odporność na awarie i standardy integracji między 3+ zespołami.",
+      en: "Catch suspicious transactions in real time instead of after the fact.",
+      pl: "Wyłapywanie podejrzanych transakcji w czasie rzeczywistym, a nie po fakcie.",
     },
     metrics: [{ value: "−25%", label: { en: "fraudulent transactions", pl: "oszukańczych transakcji" } }],
+    responsibilities: [
+      {
+        en: "Real-time data-validation workflows on AWS Lambda and Node.js",
+        pl: "Walidacja danych w czasie rzeczywistym na AWS Lambda i Node.js",
+      },
+      {
+        en: "Low-latency, fault-tolerant processing on a high-load platform",
+        pl: "Niskie opóźnienia i odporność na awarie na platformie o dużym obciążeniu",
+      },
+      { en: "Integration standards aligned across 3+ development teams", pl: "Wspólne standardy integracji z 3+ zespołami deweloperskimi" },
+      { en: "Integration work with SnapLogic and .NET services", pl: "Integracje z SnapLogic i usługami .NET" },
+    ],
     tech: ["Node.js", "AWS Lambda", "TypeScript", "React", "SnapLogic", ".NET"],
   },
   {
@@ -131,12 +145,27 @@ export const caseStudies: {
       pl: "Obsługa faktur była powolna i ręczna, a produkt musiał działać równie dobrze na webie i na mobile.",
     },
     solution: {
-      en: "Web & mobile app with AI-powered invoice processing and OCR, a modular TypeScript architecture on Tamagui, and PostgreSQL tuned with Drizzle ORM and indexing.",
-      pl: "Aplikacja web i mobile z przetwarzaniem faktur przez AI i OCR, modularna architektura TypeScript na Tamagui oraz PostgreSQL zoptymalizowany przez Drizzle ORM i indeksy.",
+      en: "Let AI read the invoices, and share one TypeScript codebase across web and mobile.",
+      pl: "Faktury odczytuje AI, a web i mobile dzielą jeden kod TypeScript.",
     },
     metrics: [
       { value: "−60%", label: { en: "manual invoice-processing time", pl: "czasu ręcznej obsługi faktur" } },
       { value: "75%+", label: { en: "code shared web ↔ mobile", pl: "kodu wspólnego web ↔ mobile" } },
+    ],
+    responsibilities: [
+      {
+        en: "Web and mobile app with AI-powered invoice processing and OCR",
+        pl: "Aplikacja web i mobile z przetwarzaniem faktur przez AI i OCR",
+      },
+      {
+        en: "Modular TypeScript architecture on Tamagui, shared between web and mobile",
+        pl: "Modularna architektura TypeScript na Tamagui, wspólna dla weba i mobile",
+      },
+      {
+        en: "PostgreSQL query optimisation with Drizzle ORM and indexing",
+        pl: "Optymalizacja zapytań PostgreSQL z Drizzle ORM i indeksami",
+      },
+      { en: "Backend workflows in Python and Temporal", pl: "Procesy backendowe w Pythonie i Temporal" },
     ],
     tech: ["React Native", "React", "Tamagui", "Python", "Temporal", "Drizzle ORM", "PostgreSQL"],
   },
@@ -149,10 +178,16 @@ export const caseStudies: {
       pl: "Zespoły contentowe potrzebowały szybszej analizy pozycji w wyszukiwarce i tworzenia treści.",
     },
     solution: {
-      en: "Interactive SEO dashboard with AI-assisted content generation, backed by NestJS REST APIs processing search metrics on DynamoDB.",
-      pl: "Interaktywny dashboard SEO z generowaniem treści wspieranym przez AI, oparty na API NestJS przetwarzającym metryki w DynamoDB.",
+      en: "Rank data and AI writing help in one dashboard.",
+      pl: "Dane o pozycjach i pomoc AI w pisaniu w jednym dashboardzie.",
     },
     metrics: [{ value: "3×", label: { en: "faster content generation, client-reported", pl: "szybsze generowanie treści, wg klienta" } }],
+    responsibilities: [
+      { en: "Interactive SEO dashboard for search-rank analysis", pl: "Interaktywny dashboard SEO do analizy pozycji w wyszukiwarce" },
+      { en: "AI-assisted content generation features", pl: "Funkcje generowania treści wspieranego przez AI" },
+      { en: "NestJS REST APIs for search-metrics processing", pl: "API REST w NestJS do przetwarzania metryk wyszukiwania" },
+      { en: "DynamoDB integration on AWS", pl: "Integracja z DynamoDB na AWS" },
+    ],
     tech: ["React", "NestJS", "AWS", "DynamoDB", "Python", "FastAPI"],
   },
   {
@@ -164,10 +199,22 @@ export const caseStudies: {
       pl: "Istniejąca aplikacja desktopowa SaaS (Electron + React) potrzebowała nowych funkcji, sprawniejszych procesów i większej niezawodności.",
     },
     solution: {
-      en: "Extended the app with new features and reworked existing workflows across the frontend and the Node.js/NestJS backend, with ongoing debugging and maintenance.",
-      pl: "Rozbudowa aplikacji o nowe funkcje i usprawnienie istniejących procesów na froncie i w backendzie Node.js/NestJS, a do tego bieżące debugowanie i utrzymanie.",
+      en: "Fix what broke in production and smooth out fragile workflows, without pausing new features.",
+      pl: "Naprawa tego, co psuło się na produkcji, i usprawnienie kruchych procesów, bez wstrzymywania nowych funkcji.",
     },
-    metrics: [],
+    metrics: [
+      { value: "−25%", label: { en: "production bugs", pl: "bugów z produkcji" } },
+      { value: "Front + back", label: { en: "Electron/React and Node.js/NestJS", pl: "Electron/React i Node.js/NestJS" } },
+    ],
+    responsibilities: [
+      {
+        en: "Development and maintenance of the Electron + React desktop app",
+        pl: "Rozwój i utrzymanie aplikacji desktopowej Electron + React",
+      },
+      { en: "New features and improvements to existing workflows", pl: "Nowe funkcje i usprawnienia istniejących procesów" },
+      { en: "Backend work in Node.js, NestJS and PostgreSQL", pl: "Backend w Node.js, NestJS i PostgreSQL" },
+      { en: "Debugging, bug fixing and ongoing maintenance", pl: "Debugowanie, naprawa błędów i bieżące utrzymanie" },
+    ],
     tech: ["Electron", "React", "Next.js", "TypeScript", "Node.js", "NestJS", "PostgreSQL"],
   },
   {
@@ -179,10 +226,16 @@ export const caseStudies: {
       pl: "Wydania platformy finansowo-rolniczej z mapami trwały całe dni.",
     },
     solution: {
-      en: "Standardised CI/CD on Docker and AWS, plus invoice processing, geolocation and real-time push notifications.",
-      pl: "Ustandaryzowane CI/CD na Docker i AWS oraz przetwarzanie faktur, geolokalizacja i powiadomienia push w czasie rzeczywistym.",
+      en: "Automated releases through one standard CI/CD pipeline on Docker and AWS.",
+      pl: "Automatyczne wydania przez jeden ustandaryzowany pipeline CI/CD na Docker i AWS.",
     },
     metrics: [{ value: "<30 min", label: { en: "release time, down from days", pl: "czas wydania zamiast dni" } }],
+    responsibilities: [
+      { en: "Invoice-processing logic", pl: "Logika przetwarzania faktur" },
+      { en: "Geolocation features and real-time push notifications", pl: "Geolokalizacja i powiadomienia push w czasie rzeczywistym" },
+      { en: "Standardised CI/CD pipelines on Docker and AWS", pl: "Ustandaryzowane pipeline'y CI/CD na Docker i AWS" },
+      { en: "Backend in Node.js, NestJS and Django", pl: "Backend w Node.js, NestJS i Django" },
+    ],
     tech: ["Node.js", "NestJS", "React", "Django", "Docker", "AWS", "PostgreSQL"],
   },
 ];

@@ -41,6 +41,17 @@ export function Work() {
                   <Block label={t(ui.work.solution)} text={t(c.solution)} />
                 </div>
 
+                <div className="mt-5">
+                  <p className="mb-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+                    {t(ui.work.responsibilities)}
+                  </p>
+                  <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed text-foreground/85 marker:text-brand">
+                    {c.responsibilities.map((r) => (
+                      <li key={t(r)}>{t(r)}</li>
+                    ))}
+                  </ul>
+                </div>
+
                 <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
                   {c.tech.map((x) => (
                     <li key={x}>
