@@ -10,8 +10,9 @@ export function Work() {
   const { t } = useLang();
 
   return (
-    <section id="work" className="mx-auto max-w-5xl px-4 py-24">
+    <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
       <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} />
+      <p className="-mt-6 mb-10 text-sm text-muted-foreground">{t(ui.work.note)}</p>
       <div className="grid gap-4 md:grid-cols-2">
         {caseStudies.map((c, i) => {
           const featured = i === 0;
@@ -24,14 +25,16 @@ export function Work() {
                 </div>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{c.title}</h3>
 
-                <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                  {c.metrics.map((m) => (
-                    <div key={m.value}>
-                      <p className="text-gradient font-mono text-3xl font-semibold tracking-tight sm:text-4xl">{m.value}</p>
-                      <p className="mt-1 text-xs text-muted-foreground">{t(m.label)}</p>
-                    </div>
-                  ))}
-                </div>
+                {c.metrics.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                    {c.metrics.map((m) => (
+                      <div key={m.value}>
+                        <p className="text-gradient font-mono text-3xl font-semibold tracking-tight sm:text-4xl">{m.value}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{t(m.label)}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <div className={cn("mt-6 grid gap-5", featured && "md:grid-cols-2")}>
                   <Block label={t(ui.work.problem)} text={t(c.problem)} />

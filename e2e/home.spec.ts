@@ -23,3 +23,50 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
     expect((await request.get(path)).ok(), path).toBe(true);
   }
 });
+
+test.describe("phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("hamburger holds every section and back-to-top returns to the top", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Work", exact: true })).toBeHidden(); // inline links only from sm up
+    const backToTop = page.getByRole("link", { name: "Back to top" });
+    await expect(backToTop).toBeHidden();
+
+    const menuButton = page.getByRole("button", { name: "Menu" });
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("menuitem")).toHaveText(["Overview", "Work", "Experience", "Contact"]);
+
+    await page.getByRole("menuitem", { name: "Experience" }).click();
+    await expect(page.getByRole("menu")).toBeHidden();
+    await expect(page.locator("#experience")).toBeFocused(); // focus follows the pick, not back to the button
+    await expect.poll(() => page.evaluate(() => document.getElementById("experience")!.getBoundingClientRect().top)).toBeLessThan(200);
+
+    await expect(backToTop).toBeVisible();
+    await backToTop.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10);
+    await expect(backToTop).toBeHidden();
+  });
+
+  test("menu works from the keyboard", async ({ page }) => {
+    await page.goto("/");
+    const menuButton = page.getByRole("button", { name: "Menu" });
+    await menuButton.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menu")).toBeVisible();
+
+    await page.keyboard.press("Escape"); // close without a pick: focus returns to the button
+    await expect(page.getByRole("menu")).toBeHidden();
+    await expect(menuButton).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menuitem", { name: "Overview" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("menuitem", { name: "Contact" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#contact")).toBeFocused();
+  });
+});

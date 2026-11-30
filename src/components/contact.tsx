@@ -13,7 +13,7 @@ export function Contact() {
   const { t } = useLang();
 
   return (
-    <section id="contact" className="mx-auto max-w-5xl px-4 pt-24 pb-10">
+    <section id="contact" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 pt-24 pb-10">
       <Reveal>
         <GlowCard beam className="px-6 py-16 text-center sm:px-16 sm:py-20">
           <div

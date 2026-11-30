@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/back-to-top";
 import { Bento } from "@/components/bento";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
@@ -39,6 +40,7 @@ export default function Home() {
         <Experience />
         <Contact />
       </main>
+      <BackToTop />
     </>
   );
 }

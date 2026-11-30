@@ -15,6 +15,8 @@ export const ui = {
     experience: { en: "Experience", pl: "Doświadczenie" },
     contact: { en: "Contact", pl: "Kontakt" },
   },
+  menu: "Menu",
+  backToTop: { en: "Back to top", pl: "Wróć na górę" },
   hero: {
     badge: { en: "Based in Gliwice, Poland", pl: "Gliwice, Polska" },
     role: "Senior Full-Stack & Mobile Engineer",
@@ -57,6 +59,10 @@ export const ui = {
   work: {
     eyebrow: "Case studies",
     title: { en: "Selected work, measured in results.", pl: "Wybrane projekty i ich wyniki." },
+    note: {
+      en: "Results are team outcomes I contributed to.",
+      pl: "Wyniki to efekty pracy zespołów, w których działałem.",
+    },
     problem: "Problem",
     solution: { en: "Solution", pl: "Rozwiązanie" },
   },
@@ -110,13 +116,10 @@ export const caseStudies: {
       pl: "Platforma travel, loyalty i ubezpieczeń przetwarzająca miliony transakcji potrzebowała skuteczniejszej ochrony przed nadużyciami.",
     },
     solution: {
-      en: "Real-time data-validation workflows on AWS Lambda and Node.js, built for low latency and fault tolerance, with integration standards shared across 3+ teams.",
-      pl: "Walidacja danych w czasie rzeczywistym na AWS Lambda i Node.js — niskie opóźnienia, odporność na awarie i wspólne standardy integracji dla 3+ zespołów.",
+      en: "As part of the anti-fraud team: real-time data-validation workflows on AWS Lambda and Node.js, on high-load systems built for low latency and fault tolerance, with integration standards across 3+ teams.",
+      pl: "W zespole anti-fraud: walidacja danych w czasie rzeczywistym na AWS Lambda i Node.js, w systemach o dużym obciążeniu, z naciskiem na niskie opóźnienia, odporność na awarie i standardy integracji między 3+ zespołami.",
     },
-    metrics: [
-      { value: "−25%", label: { en: "fraudulent transactions", pl: "fraudulentnych transakcji" } },
-      { value: "3+", label: { en: "teams on shared integration standards", pl: "zespoły na wspólnych standardach" } },
-    ],
+    metrics: [{ value: "−25%", label: { en: "fraudulent transactions", pl: "oszukańczych transakcji" } }],
     tech: ["Node.js", "AWS Lambda", "TypeScript", "React", "SnapLogic", ".NET"],
   },
   {
@@ -138,21 +141,6 @@ export const caseStudies: {
     tech: ["React Native", "React", "Tamagui", "Python", "Temporal", "Drizzle ORM", "PostgreSQL"],
   },
   {
-    title: "Mobile Medical Application",
-    client: "Vidal MMI",
-    period: { en: "Nov 2025 – May 2026", pl: "lis 2025 – maj 2026" },
-    problem: {
-      en: "Offline data-sync issues caused crashes, and search had to meet WCAG accessibility requirements.",
-      pl: "Problemy z synchronizacją offline powodowały awarie, a wyszukiwarka musiała spełniać wymagania WCAG.",
-    },
-    solution: {
-      en: "Resolved offline data synchronisation and redesigned the search interface around accessibility and usability.",
-      pl: "Naprawiona synchronizacja offline i przeprojektowana wyszukiwarka z naciskiem na dostępność i użyteczność.",
-    },
-    metrics: [{ value: "<0.2%", label: { en: "crash rate on iOS & Android", pl: "crash rate na iOS i Androidzie" } }],
-    tech: ["Ionic", "React", "TypeScript", "REST APIs"],
-  },
-  {
     title: "SEO & AI Content Platform",
     client: "Rellify",
     period: { en: "Jan 2025 – Nov 2025", pl: "sty 2025 – lis 2025" },
@@ -164,8 +152,23 @@ export const caseStudies: {
       en: "Interactive SEO dashboard with AI-assisted content generation, backed by NestJS REST APIs processing search metrics on DynamoDB.",
       pl: "Interaktywny dashboard SEO z generowaniem treści wspieranym przez AI, oparty na API NestJS przetwarzającym metryki w DynamoDB.",
     },
-    metrics: [{ value: "3×", label: { en: "faster content generation", pl: "szybsze generowanie treści" } }],
+    metrics: [{ value: "3×", label: { en: "faster content generation, client-reported", pl: "szybsze generowanie treści, wg klienta" } }],
     tech: ["React", "NestJS", "AWS", "DynamoDB", "Python", "FastAPI"],
+  },
+  {
+    title: "SaaS Desktop Application",
+    client: "Zebra Technologies",
+    period: { en: "Sep 2022 – Jan 2024", pl: "wrz 2022 – sty 2024" },
+    problem: {
+      en: "An existing Electron + React SaaS desktop application needed new features, smoother workflows and better reliability.",
+      pl: "Istniejąca aplikacja desktopowa SaaS (Electron + React) potrzebowała nowych funkcji, sprawniejszych procesów i większej niezawodności.",
+    },
+    solution: {
+      en: "Extended the app with new features and reworked existing workflows across the frontend and the Node.js/NestJS backend, with ongoing debugging and maintenance.",
+      pl: "Rozbudowa aplikacji o nowe funkcje i usprawnienie istniejących procesów na froncie i w backendzie Node.js/NestJS, a do tego bieżące debugowanie i utrzymanie.",
+    },
+    metrics: [],
+    tech: ["Electron", "React", "Next.js", "TypeScript", "Node.js", "NestJS", "PostgreSQL"],
   },
   {
     title: "Skyfld SaaS Platform",
@@ -208,7 +211,10 @@ export const experience: {
   {
     period: { en: "Feb 2024 – Oct 2026", pl: "lut 2024 – paź 2026" },
     company: "Freelance",
-    type: { en: "Independent B2B contractor · multiple clients", pl: "Własna działalność B2B · wielu klientów" },
+    type: {
+      en: "Independent B2B contractor · multiple clients, part-time since Dec 2025",
+      pl: "Własna działalność B2B · wielu klientów, od gru 2025 w niepełnym wymiarze",
+    },
     projects: [
       {
         name: "AI-Powered Accounting Platform",
@@ -222,16 +228,16 @@ export const experience: {
         name: "Mobile Medical Application",
         client: "Vidal MMI",
         text: {
-          en: "Accessible healthcare app with reliable offline sync.",
-          pl: "Dostępna aplikacja medyczna z niezawodną synchronizacją offline.",
+          en: "Ionic + React healthcare app. Redesigned search with WCAG requirements in mind and fixed offline data sync, helping bring the crash rate below 0.2% on iOS and Android.",
+          pl: "Aplikacja medyczna w Ionic + React. Przeprojektowana wyszukiwarka zgodna z WCAG i naprawiona synchronizacja offline, co pomogło obniżyć crash rate poniżej 0,2% na iOS i Androidzie.",
         },
       },
       {
         name: "Real-Time Translation Platform",
         client: "MVP",
         text: {
-          en: "Real-time translation for online meetings and phone calls.",
-          pl: "Tłumaczenie w czasie rzeczywistym podczas spotkań online i rozmów telefonicznych.",
+          en: "Web features and backend integrations for real-time translation in online meetings and phone calls (React, Python, FastAPI, AWS).",
+          pl: "Funkcje webowe i integracje backendowe do tłumaczenia na żywo podczas spotkań online i rozmów telefonicznych (React, Python, FastAPI, AWS).",
         },
       },
       {
@@ -242,15 +248,15 @@ export const experience: {
       {
         name: "Industrial Fluid-Flow Monitoring",
         text: {
-          en: "Performant data visualisation plotting thousands of data points.",
-          pl: "Wydajna wizualizacja danych z tysiącami punktów pomiarowych.",
+          en: "Built the data-visualisation foundation of an industrial monitoring app, plotting thousands of data points smoothly (React, Next.js, NestJS, InfluxDB).",
+          pl: "Fundament wizualizacji danych w aplikacji do monitoringu przemysłowego, płynnie rysujący tysiące punktów pomiarowych (React, Next.js, NestJS, InfluxDB).",
         },
       },
       {
         name: "Gamified Fitness & Event Platform",
         text: {
-          en: "Mobile features and APIs linking virtual challenges to real-world achievements.",
-          pl: "Funkcje mobilne i API łączące wirtualne wyzwania z realnymi osiągnięciami.",
+          en: "Mobile features, backend and API integrations connecting virtual challenges with real-world achievements (React Native, NestJS, AWS, PostgreSQL).",
+          pl: "Funkcje mobilne, backend i integracje API łączące wirtualne wyzwania z realnymi osiągnięciami (React Native, NestJS, AWS, PostgreSQL).",
         },
       },
     ],
@@ -279,8 +285,8 @@ export const experience: {
         name: "High-Performance E-Commerce",
         client: "Ursa Major",
         text: {
-          en: "Fast-loading storefront focused on frontend performance.",
-          pl: "Szybki sklep internetowy z naciskiem na wydajność frontendu.",
+          en: "One of several client projects: a high-performance e-commerce site focused on fast page loads and frontend performance (React, Tailwind CSS, Vercel).",
+          pl: "Jeden z kilku projektów dla klientów: wydajny sklep internetowy z naciskiem na szybkie ładowanie i wydajność frontendu (React, Tailwind CSS, Vercel).",
         },
       },
     ],

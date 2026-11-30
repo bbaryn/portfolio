@@ -13,7 +13,7 @@ export function Experience() {
   const e = ui.experience;
 
   return (
-    <section id="experience" className="mx-auto max-w-5xl px-4 py-24">
+    <section id="experience" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
       <SectionHeading eyebrow={t(e.eyebrow)} title={t(e.title)} />
 
       <div ref={ref} className="relative ml-1">

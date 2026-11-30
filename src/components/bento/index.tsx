@@ -17,7 +17,7 @@ export function Bento() {
   const { t } = useLang();
 
   return (
-    <section id="stack" className="mx-auto max-w-5xl px-4 py-24">
+    <section id="stack" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-24">
       <SectionHeading eyebrow={t(b.eyebrow)} title={t(b.title)} />
       {/* md: web (2 cols) + mobile (2 rows) / architecture (2 cols) / stack (2 cols) + status */}
       <div className="grid gap-4 md:grid-cols-3">
