@@ -17,7 +17,7 @@ const jsonLd = {
     name: profile.name,
     jobTitle: ui.hero.role,
     url: siteUrl,
-    sameAs: [profile.linkedin],
+    sameAs: [profile.linkedin, profile.github],
     address: { "@type": "PostalAddress", addressLocality: "Gliwice", addressCountry: "PL" },
     knowsLanguage: ["pl", "en"],
     knowsAbout: coreStack,
