@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ComponentProps, PointerEvent, ReactNode } from "react";
 import { useLang } from "@/components/providers";
 import { ui } from "@/lib/content";
-import { cn, trackPointer } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 /** Small uppercase label above a block of text. */
 export const label = "font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase";
@@ -32,14 +32,13 @@ export function ExtLink({ href, className, children }: { href: string; className
   );
 }
 
-/** Surface for a block of content: lights up around the cursor (spotlight) and fades up as it scrolls in (reveal).
+/** Surface for a block of content: fades up as it scrolls in (reveal).
  *  A light travels around the border on hover; `beam` keeps it on (featured cards). */
 export function Card({ className, beam, children, ...props }: ComponentProps<"div"> & { beam?: boolean }) {
   return (
     <div
-      onPointerMove={trackPointer}
       className={cn(
-        "spotlight reveal relative rounded-2xl border border-border bg-card/70",
+        "card reveal relative rounded-2xl border border-border bg-card/70",
         beam && "beam-on",
         "transition-colors duration-200 hover:border-brand/30",
         className,
@@ -94,20 +93,17 @@ export function TechList({ tech, className }: { tech: string[]; className?: stri
   );
 }
 
-/** Swiss-grid section marker: a full-width hairline with the section number and name in mono. */
-export function SectionRule({ index, eyebrow }: { index: number; eyebrow: string }) {
+/** Swiss-grid section marker: a full-width hairline with the section name in mono. */
+export function SectionRule({ eyebrow }: { eyebrow: string }) {
   return (
-    <p className="mb-10 flex items-baseline gap-4 border-t border-border/60 pt-5 font-mono text-xs tracking-[0.2em] uppercase">
-      <span className="text-brand-ink">{String(index).padStart(2, "0")}</span>
-      <span className="text-muted-foreground">{eyebrow}</span>
-    </p>
+    <p className="mb-10 border-t border-border/60 pt-5 font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">{eyebrow}</p>
   );
 }
 
-export function SectionHeading({ index, eyebrow, title, text }: { index: number; eyebrow: string; title: string; text?: string }) {
+export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="mb-16">
-      <SectionRule index={index} eyebrow={eyebrow} />
+      <SectionRule eyebrow={eyebrow} />
       <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {text && <p className="mt-4 max-w-3xl text-sm text-muted-foreground">{text}</p>}
     </div>

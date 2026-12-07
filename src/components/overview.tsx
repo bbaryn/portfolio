@@ -20,8 +20,8 @@ export function Overview() {
   ] as const;
 
   return (
-    <section id="stack" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
-      <SectionHeading index={1} eyebrow={t(o.eyebrow)} title={t(o.title)} />
+    <section id="stack" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-17 sm:py-22">
+      <SectionHeading eyebrow={t(o.eyebrow)} title={t(o.title)} />
 
       <div className="grid gap-6 md:grid-cols-3">
         {o.areas.map((a, k) => {

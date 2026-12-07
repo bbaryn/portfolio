@@ -58,7 +58,7 @@ Playwright uses the installed **Google Chrome** (`channel: "chrome"`). Without C
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/content/`                | All copy and CV data, one file per section (`ui`, `work`, `experience`, `architecture`); `{ en, pl }` pairs are translated |
 | `src/app/globals.css`             | Theme tokens (light + `.dark`), accent colour = `--brand*` variables, entrance animations (`@theme`)                       |
-| `src/app/effects.css`             | Visual effects: card spotlight, border beam, hero light, scroll reveals, timeline fill, diagram connectors                 |
+| `src/app/effects.css`             | Visual effects: border beam, hero light, scroll reveals, timeline fill, diagram connectors                                 |
 | `src/app/layout.tsx`              | Fonts, metadata and `langScript`, which sets the language before first paint                                               |
 | `src/components/`                 | Page sections (`hero`, `overview`, `architecture`, `work`, `experience`, `contact`, `nav`)                                 |
 | `src/components/fx.tsx`           | Shared bits: `Card`, `SectionHeading`, `SectionRule`, `Magnetic`, `ExtLink`, `TechList`, label and pill styles             |

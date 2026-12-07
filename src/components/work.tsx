@@ -11,8 +11,8 @@ export function Work() {
   const { t } = useLang();
 
   return (
-    <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
-      <SectionHeading index={2} eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
+    <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-17 sm:py-22">
+      <SectionHeading eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
       <div className="flex flex-col gap-8">
         {caseStudies.map((c, i) => (
           <CaseStudy key={c.title} c={c} featured={i === 0} />

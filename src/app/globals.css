@@ -130,7 +130,7 @@
 }
 
 :root {
-  /* strength of the page wash and the card spotlight (effects.css); light backgrounds need more than dark */
+  /* strength of the page wash and the hero light (effects.css); light backgrounds need more than dark */
   --wash: 0.1;
   --spot: 0.1;
   --spot-hero: 0.28;
@@ -180,7 +180,6 @@
    so blue text keeps AA contrast on the dark background. */
 .dark {
   --wash: 0.12;
-  --spot: 0.12;
   --spot-hero: 0.24;
   --brand: 59 130 246; /* blue-500 */
   --brand-ink: 96 165 250; /* blue-400: accent text, ~7:1 on the background */
