@@ -33,6 +33,8 @@ const eslintConfig = defineConfig([
     // Playwright output
     "playwright-report/**",
     "test-results/**",
+    // third-party agent skills (npx skills), not our code
+    ".claude/skills/**",
   ]),
 ]);
 

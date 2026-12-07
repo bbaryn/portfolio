@@ -6,14 +6,6 @@ import { useLang } from "@/components/providers";
 import { ui } from "@/lib/content";
 import { cn, trackPointer } from "@/lib/utils";
 
-/** Active state of the pill toggles (language): inverted, turns brand blue on hover.
- *  The dark: hover classes override the ghost button's own `dark:hover:bg-muted/50`, which otherwise
- *  wins in dark mode and leaves dark text on a dark pill. */
-export const activePill = cn(
-  "bg-foreground text-background hover:bg-brand-ink hover:text-background",
-  "dark:hover:bg-brand-ink dark:hover:text-background",
-);
-
 /** Small uppercase label above a block of text. */
 export const label = "font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase";
 

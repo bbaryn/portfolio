@@ -28,12 +28,9 @@ export function Overview() {
           const Icon = icons[k];
           return (
             <Card key={k} className="p-7">
-              <div className="flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand-ink">
-                  <Icon aria-hidden className="size-5" />
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">0{k + 1}</span>
-              </div>
+              <span className="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand-ink">
+                <Icon aria-hidden className="size-5" />
+              </span>
               <h3 className="mt-5 text-lg font-semibold tracking-tight">{t(a.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">{t(a.text)}</p>
             </Card>
@@ -61,7 +58,7 @@ export function Overview() {
               <div key={t(k)} className="contents">
                 <dt className="text-muted-foreground">{t(k)}</dt>
                 <dd className="flex items-center gap-2">
-                  {n === 0 && <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500" />}
+                  {n === 0 && <span aria-hidden className="size-2 shrink-0 rounded-full bg-success" />}
                   {v}
                 </dd>
               </div>

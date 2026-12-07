@@ -34,8 +34,8 @@ export function Hero() {
         >
           {/* availability dot with a slow ping; static for reduced motion */}
           <span aria-hidden className="relative flex size-2">
-            <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-            <span className="relative size-2 rounded-full bg-emerald-500" />
+            <span className="absolute inset-0 rounded-full bg-success opacity-60 motion-safe:animate-ping" />
+            <span className="relative size-2 rounded-full bg-success" />
           </span>
           {t(ui.overview.availabilityValue)} · {t(ui.hero.location)}
         </p>
@@ -77,7 +77,7 @@ export function Hero() {
               )}
             >
               {t(ui.hero.ctaWork)}
-              <ArrowDown className="transition-transform duration-150 group-hover:translate-y-0.5" />
+              <ArrowDown data-icon="inline-end" className="transition-transform duration-150 group-hover:translate-y-0.5" />
             </a>
           </Magnetic>
           <Magnetic>
@@ -85,7 +85,7 @@ export function Hero() {
               href="#contact"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-full bg-background/70 px-6")}
             >
-              <Mail />
+              <Mail data-icon="inline-start" />
               {t(ui.hero.ctaContact)}
             </a>
           </Magnetic>

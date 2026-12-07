@@ -29,7 +29,7 @@ export function Experience() {
                 <p className="text-sm text-muted-foreground">{t(job.type)}</p>
                 <p className="mt-2 text-sm text-pretty text-muted-foreground">{t(job.note)}</p>
               </div>
-              <ul className="space-y-4">
+              <ul className="flex flex-col gap-4">
                 {job.projects.map((p) => (
                   <li key={p.name}>
                     {/* reveal-x: slides in from the right as it scrolls into view (the section clips it, so phones don't zoom out) */}
@@ -64,7 +64,7 @@ function List({ title, items }: { title: string; items: string[] }) {
   return (
     <Card className="p-7">
       <h3 className={label}>{title}</h3>
-      <ul className="mt-4 space-y-2 text-sm">
+      <ul className="mt-4 flex flex-col gap-2 text-sm">
         {items.map((x) => (
           <li key={x}>{x}</li>
         ))}

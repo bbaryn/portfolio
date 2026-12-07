@@ -1,8 +1,8 @@
 "use client";
 
-import { activePill, Card, ExtLink, label, SectionHeading, TechList } from "@/components/fx";
+import { Card, ExtLink, label, SectionHeading, TechList } from "@/components/fx";
 import { useLang } from "@/components/providers";
-import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { caseStudies, ui } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -13,7 +13,7 @@ export function Work() {
   return (
     <section id="work" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-28 sm:py-36">
       <SectionHeading index={2} eyebrow={t(ui.work.eyebrow)} title={t(ui.work.title)} text={t(ui.work.note)} />
-      <div className="space-y-8">
+      <div className="flex flex-col gap-8">
         {caseStudies.map((c, i) => (
           <CaseStudy key={c.title} c={c} featured={i === 0} />
         ))}
@@ -36,7 +36,7 @@ function CaseStudy({ c, featured }: { c: (typeof caseStudies)[number]; featured:
     </>,
     <>
       <Block title={t(ui.work.responsibilities)}>
-        <ul className="list-disc space-y-1 pl-4 marker:text-muted-foreground">
+        <ul className="flex list-disc flex-col gap-1 pl-4 marker:text-muted-foreground">
           {c.responsibilities.map((r) => (
             <li key={t(r)}>{t(r)}</li>
           ))}
@@ -69,20 +69,21 @@ function CaseStudy({ c, featured }: { c: (typeof caseStudies)[number]; featured:
       </div>
 
       <div className="text-sm leading-relaxed text-pretty md:border-l md:border-border/60 md:pl-12">
-        <div role="group" aria-label={t(ui.work.view)} className="flex w-fit rounded-full border border-border p-0.5">
+        <ToggleGroup
+          aria-label={t(ui.work.view)}
+          variant="pill"
+          size="xs"
+          spacing={0.5}
+          value={[String(view)]}
+          onValueChange={([v]) => v && setView(Number(v))}
+          className="rounded-full border border-border p-0.5"
+        >
           {ui.work.views.map((v, k) => (
-            <Button
-              key={k}
-              variant="ghost"
-              size="xs"
-              aria-pressed={view === k}
-              onClick={() => setView(k)}
-              className={cn("rounded-full px-3 font-mono text-[11px]", view === k ? activePill : "text-muted-foreground")}
-            >
+            <ToggleGroupItem key={k} value={String(k)} className="px-3">
               {t(v)}
-            </Button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
 
         <div className="mt-6 grid">
           {panels.map((panel, k) => (
@@ -90,7 +91,7 @@ function CaseStudy({ c, featured }: { c: (typeof caseStudies)[number]; featured:
               key={k}
               inert={view !== k}
               className={cn(
-                "col-start-1 row-start-1 space-y-6 transition-[opacity,translate] duration-200 ease-out",
+                "col-start-1 row-start-1 flex flex-col gap-6 transition-[opacity,translate] duration-200 ease-out",
                 view === k ? "opacity-100" : "translate-y-1 opacity-0",
               )}
             >

@@ -1,1 +1,5 @@
 pnpm-lock.yaml
+
+# third-party agent skills, installed by `npx skills` and pinned in skills-lock.json; keep them byte-for-byte
+.claude/skills
+skills-lock.json

@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LangSwitch } from "@/components/lang-switch";
 import { useLang } from "@/components/providers";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -73,23 +73,25 @@ export function Nav() {
               finalFocus={focusPicked}
               className="glass w-56 rounded-2xl bg-background/90 p-1.5 shadow-lg"
             >
-              {links.map((id) => (
-                <DropdownMenuItem
-                  key={id}
-                  render={(props) => (
-                    <a {...props} href={`#${id}`}>
-                      {props.children}
-                    </a>
-                  )}
-                  onClick={() => (picked.current = id)}
-                  className={cn(
-                    "min-h-11 cursor-pointer rounded-xl px-3 text-base transition-colors focus:bg-brand/10 focus:text-brand-ink",
-                    "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-ink",
-                  )}
-                >
-                  {t(ui.nav[id])}
-                </DropdownMenuItem>
-              ))}
+              <DropdownMenuGroup>
+                {links.map((id) => (
+                  <DropdownMenuItem
+                    key={id}
+                    render={(props) => (
+                      <a {...props} href={`#${id}`}>
+                        {props.children}
+                      </a>
+                    )}
+                    onClick={() => (picked.current = id)}
+                    className={cn(
+                      "min-h-11 cursor-pointer rounded-xl px-3 text-base transition-colors focus:bg-brand/10 focus:text-brand-ink",
+                      "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-ink",
+                    )}
+                  >
+                    {t(ui.nav[id])}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

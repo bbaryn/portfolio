@@ -36,6 +36,7 @@ export function Contact() {
             >
               LinkedIn
               <ArrowUpRight
+                data-icon="inline-end"
                 aria-hidden
                 className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
@@ -85,7 +86,7 @@ function CopyEmail() {
         "h-11 rounded-full bg-foreground px-5 text-background transition-colors duration-150 hover:bg-foreground/85",
       )}
     >
-      <Icon className={cn(copied && "text-emerald-400 dark:text-emerald-600")} />
+      <Icon data-icon="inline-start" className={cn(copied && "text-success")} />
       {/* both labels share one cell, so the button keeps the email's width and does not jump */}
       <span className="grid">
         <span className={cn("col-start-1 row-start-1 transition-opacity duration-150", copied && "opacity-0")}>{profile.email}</span>
