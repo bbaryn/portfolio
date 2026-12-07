@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --port 3011",
     "build": "next build",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings 0",
     "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

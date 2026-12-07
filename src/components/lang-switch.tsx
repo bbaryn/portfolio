@@ -2,15 +2,15 @@
 
 import { useLang } from "@/components/providers";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import type { Lang } from "@/lib/content";
+import { ui, type Lang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /** EN/PL toggle; used in the nav and the footer. */
 export function LangSwitch({ className }: { className?: string }) {
-  const { lang, setLang } = useLang();
+  const { lang, setLang, t } = useLang();
   return (
     <ToggleGroup
-      aria-label="Language"
+      aria-label={t(ui.language)}
       variant="pill"
       size="xs"
       spacing={0.5}

@@ -1,4 +1,4 @@
-// jsdom has no window.matchMedia (used by the theme toggle and the phone mockup).
+// jsdom has no window.matchMedia (used by viewTransition: the language and theme switches).
 // Reporting "prefers-reduced-motion" keeps tests free of animations and view transitions.
 if (!window.matchMedia) {
   window.matchMedia = (query: string) =>

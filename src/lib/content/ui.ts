@@ -15,6 +15,7 @@ export const ui = {
   },
   menu: "Menu",
   darkMode: { en: "Dark mode", pl: "Tryb ciemny" },
+  language: { en: "Language", pl: "Język" },
   backToTop: { en: "Back to top", pl: "Wróć na górę" },
   newTab: { en: "(opens in a new tab)", pl: "(otwiera się w nowej karcie)" },
   hero: {

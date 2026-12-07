@@ -24,10 +24,10 @@ export function Architecture() {
       </div>
 
       {/* everything runs in the cloud: it is the region around the path, labelled below it.
-          Pointing anywhere in the region outside a step picks the cloud. */}
+          Pointing at the frame itself (not the gaps between steps) picks the cloud. */}
       <div
         onPointerMove={(e) => {
-          if (!(e.target as Element).closest("button")) setActive(cloud);
+          if (e.target === e.currentTarget) setActive(cloud);
         }}
         className={cn(
           "mt-8 rounded-2xl border p-3 transition-colors duration-200 sm:p-4",
