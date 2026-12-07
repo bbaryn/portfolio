@@ -38,33 +38,6 @@ export const ui = {
   overview: {
     eyebrow: { en: "Overview", pl: "W skrócie" },
     title: { en: "I own features from the interface to the database.", pl: "Odpowiadam za funkcje od interfejsu po bazę danych." },
-    areas: [
-      {
-        title: { en: "High-load systems", pl: "Systemy o dużym obciążeniu" },
-        text: {
-          en:
-            "Real-time validation on AWS Lambda and Node.js for a platform processing millions of transactions, " +
-            "with low latency and fault tolerance.",
-          pl:
-            "Walidacja w czasie rzeczywistym na AWS Lambda i Node.js dla platformy z milionami transakcji, " +
-            "z niskimi opóźnieniami i odpornością na awarie.",
-        },
-      },
-      {
-        title: { en: "Web and mobile from one codebase", pl: "Web i mobile z jednego kodu" },
-        text: {
-          en: "React, React Native and a shared TypeScript architecture: 75%+ of the code shared between web and mobile.",
-          pl: "React, React Native i wspólna architektura TypeScript: ponad 75% kodu wspólne dla weba i mobile.",
-        },
-      },
-      {
-        title: { en: "Data and reliability", pl: "Dane i niezawodność" },
-        text: {
-          en: "PostgreSQL tuning, durable background jobs on Temporal, and CI/CD that cut releases from days to under 30 minutes.",
-          pl: "Optymalizacja PostgreSQL, trwałe zadania w tle na Temporal i CI/CD, które skróciło wydania z dni do niecałych 30 minut.",
-        },
-      },
-    ],
     stackTitle: { en: "Core stack", pl: "Główny stack" },
     statusTitle: { en: "Status", pl: "Status" },
     availability: { en: "Availability", pl: "Dostępność" },

@@ -72,7 +72,7 @@ export function Hero() {
               href="#work"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "group h-11 rounded-full bg-foreground px-6 text-background shadow-[0_10px_30px_-12px_rgb(var(--brand)/0.6)]",
+                "group bg-foreground text-background shadow-[0_10px_30px_-12px_rgb(var(--brand)/0.6)]",
                 "transition-colors duration-150 hover:bg-foreground/85",
               )}
             >
@@ -81,10 +81,7 @@ export function Hero() {
             </a>
           </Magnetic>
           <Magnetic>
-            <a
-              href="#contact"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-full bg-background/70 px-6")}
-            >
+            <a href="#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-background/70")}>
               <Mail data-icon="inline-start" />
               {t(ui.hero.ctaContact)}
             </a>

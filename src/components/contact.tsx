@@ -32,7 +32,7 @@ export function Contact() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group h-11 rounded-full px-5")}
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group px-5")}
             >
               LinkedIn
               <ArrowUpRight
@@ -83,7 +83,7 @@ function CopyEmail() {
       aria-label={`${t(ui.contact.copy)}: ${profile.email}`}
       className={cn(
         buttonVariants({ size: "lg" }),
-        "h-11 rounded-full bg-foreground px-5 text-background transition-colors duration-150 hover:bg-foreground/85",
+        "bg-foreground px-5 text-background transition-colors duration-150 hover:bg-foreground/85",
       )}
     >
       <Icon data-icon="inline-start" className={cn(copied && "text-success")} />

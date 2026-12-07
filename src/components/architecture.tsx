@@ -17,10 +17,9 @@ export function Architecture() {
   const [active, setActive] = useState(0);
 
   return (
-    <Card className="mt-6 p-7 sm:p-10">
+    <Card className="p-7 sm:p-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className={label}>{t(a.title)}</h3>
-        <p className="font-mono text-[11px] text-muted-foreground">{t(a.hint)}</p>
       </div>
 
       {/* everything runs in the cloud: it is the region around the path, labelled below it.

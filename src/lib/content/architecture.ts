@@ -1,7 +1,6 @@
 // The architecture diagram in Overview: the request path I usually own, end to end. Notes come from real projects.
 export const architecture = {
   title: { en: "Typical architecture", pl: "Typowa architektura" },
-  hint: { en: "Hover or click a step", pl: "Najedź lub kliknij krok" },
   nodes: [
     {
       name: { en: "Client", pl: "Klient" },

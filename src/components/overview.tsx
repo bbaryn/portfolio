@@ -4,12 +4,10 @@ import { Architecture } from "@/components/architecture";
 import { Card, chip, label, SectionHeading } from "@/components/fx";
 import { useLang } from "@/components/providers";
 import { coreStack, ui } from "@/lib/content";
-import { Database, Layers, Server } from "lucide-react";
 
 const o = ui.overview;
-const icons = [Server, Layers, Database];
 
-/** Overview: three areas of work, the core stack and current status. Plain typography, no mockups. */
+/** Overview: the architecture I usually own end to end, the core stack and current status. */
 export function Overview() {
   const { t } = useLang();
 
@@ -22,21 +20,6 @@ export function Overview() {
   return (
     <section id="stack" tabIndex={-1} className="outline-none mx-auto max-w-5xl px-4 py-17 sm:py-22">
       <SectionHeading eyebrow={t(o.eyebrow)} title={t(o.title)} />
-
-      <div className="grid gap-6 md:grid-cols-3">
-        {o.areas.map((a, k) => {
-          const Icon = icons[k];
-          return (
-            <Card key={k} className="p-7">
-              <span className="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand-ink">
-                <Icon aria-hidden className="size-5" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight">{t(a.title)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">{t(a.text)}</p>
-            </Card>
-          );
-        })}
-      </div>
 
       <Architecture />
 

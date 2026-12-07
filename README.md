@@ -2,13 +2,13 @@
 
 Personal portfolio of a Senior Software Engineer (web, mobile & desktop), live at **https://bbaryn.dev**. One page, in English and Polish, light and dark:
 
-| Section    | What is on it                                                                                                               |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Hero       | Name, role, summary, availability, CTAs and GitHub / LinkedIn / email icons; a light follows the cursor                     |
-| Overview   | Areas of work, an interactive architecture diagram (client → API → workers → database, in the cloud), core stack and status |
-| Work       | Case studies with metrics and a Business / Under the hood toggle                                                            |
-| Experience | Timeline that fills as you scroll, with the projects at each company, languages and life beyond code                        |
-| Contact    | One-click copy of the email address, LinkedIn, language switch                                                              |
+| Section    | What is on it                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| Hero       | Name, role, summary, availability, CTAs and GitHub / LinkedIn / email icons; a light follows the cursor      |
+| Overview   | An interactive architecture diagram (client → API → workers → database, in the cloud), core stack and status |
+| Work       | Case studies with metrics and a Business / Under the hood toggle                                             |
+| Experience | Timeline that fills as you scroll, with the projects at each company, languages and life beyond code         |
+| Contact    | One-click copy of the email address, LinkedIn, language switch                                               |
 
 Sections are numbered (`01`–`04`) on hairline rules; dates, metrics and labels are set in mono.
 
